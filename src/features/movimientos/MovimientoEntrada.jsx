@@ -138,6 +138,7 @@ export default function MovimientoEntrada({
   const [preciosHistoricos, setPreciosHistoricos] = useState([]);
 
   const isHydratingRef = useRef(false);
+  const guardandoRef = useRef(false);
 
   /* =====================================================
      CARGA INICIAL
@@ -172,11 +173,15 @@ export default function MovimientoEntrada({
         }
       }
 
-      setEmpresas(e.data);
-      setAlmacenes(a.data);
-      setFabricantes(f.data);
-      setMotivos(m.data);
-      setOps(op.data || []);
+      const arr = d => (Array.isArray(d) ? d : []);
+      setEmpresas(arr(e.data));
+      setAlmacenes(arr(a.data));
+      setFabricantes(arr(f.data));
+      setMotivos(arr(m.data));
+      setOps(arr(op.data));
+    }).catch(err => {
+      console.error("❌ Error cargando datos del formulario:", err);
+      showToast("No se pudieron cargar los datos. Vuelve a iniciar sesión.");
     });
   }, [productoIdParam, tipo, modoEmbedded]);
 
@@ -450,6 +455,9 @@ export default function MovimientoEntrada({
   };
 
   const ejecutarGuardado = async () => {
+    if (guardandoRef.current) return;
+    guardandoRef.current = true;
+
     try {
       setLoading(true);
 
@@ -457,7 +465,8 @@ export default function MovimientoEntrada({
 
       if (esProductoSimple || variantes.length === 1) {
         if (!esFormValido(form)) {
-          showToast("⚠️ Completa todos los campos obligatorios");
+          showToast(" Completa todos los campos obligatorios");
+          guardandoRef.current = false;
           return;
         }
 
@@ -473,7 +482,7 @@ export default function MovimientoEntrada({
           if (!obj.listo) continue;
 
           await axios.post(url, {
-            productoId: Number(varianteId), // 🔥 CADA VARIANTE
+            productoId: Number(varianteId), //  CADA VARIANTE
             ...obj.data
           });
         }
@@ -484,8 +493,10 @@ export default function MovimientoEntrada({
       setTimeout(() => {
         if (onGuardarFinal) onGuardarFinal();
         else navigate(`/app/producto/${productoIdParam}`);
+        guardandoRef.current = false;
       }, 1200);
     } catch (e) {
+      guardandoRef.current = false;
       showToast(e.response?.data?.error || "Error al guardar movimientos");
     } finally {
       setLoading(false);

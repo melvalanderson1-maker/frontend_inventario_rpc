@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "../../api/axios";
 import { resolveImageUrl } from "../../utils/imageUrl";
@@ -130,6 +130,8 @@ export default function MovimientoSalida() {
 
   const [toast, setToast] = useState(null);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [guardando, setGuardando] = useState(false);
+  const guardandoRef = useRef(false);
 
   const empresaEsNueva = !!form.empresa_nueva;
   const almacenEsNuevo = !!form.almacen_nuevo;
@@ -145,9 +147,9 @@ export default function MovimientoSalida() {
         ]);
 
         setProducto(prodRes.data.producto);
-        setStockRows(stockRes.data);
-        setMotivos(motivosRes.data);
-        setOps(opsRes.data);
+        setStockRows(Array.isArray(stockRes.data) ? stockRes.data : []);
+        setMotivos(Array.isArray(motivosRes.data) ? motivosRes.data : []);
+        setOps(Array.isArray(opsRes.data) ? opsRes.data : []);
       } catch (error) {
         console.error("❌ Error cargando datos salida:", error);
       }
@@ -307,10 +309,15 @@ export default function MovimientoSalida() {
      GUARDAR
   ========================= */
   const guardar = async () => {
+    if (guardandoRef.current) return;
+
     if (!formValido) {
       setToast({ type: "error", message: "Completa todos los campos obligatorios correctamente" });
       return;
     }
+
+    guardandoRef.current = true;
+    setGuardando(true);
 
     try {
       const payload = {
@@ -340,6 +347,8 @@ export default function MovimientoSalida() {
         navigate(`/app/producto/${productoId}`);
       }, 2000);
     } catch (error) {
+      guardandoRef.current = false;
+      setGuardando(false);
       setToast({
         type: "error",
         message:
@@ -405,8 +414,9 @@ export default function MovimientoSalida() {
           type="button"
           className="btn-save"
           onClick={guardar}
+          disabled={guardando}
         >
-          Confirmar salida
+          {guardando ? "Guardando..." : "Confirmar salida"}
         </button>
       </div>
     </div>
@@ -585,7 +595,7 @@ export default function MovimientoSalida() {
             <button
               className="me-btn primary"
               onClick={() => setShowConfirm(true)}
-              disabled={!formValido}
+              disabled={!formValido || guardando}
             >
               Registrar Salida
             </button>
