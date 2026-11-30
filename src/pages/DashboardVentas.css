@@ -1,0 +1,266 @@
+/* =========================================================
+   DASHBOARD VENTAS - GRUPO RPC
+   Paleta suavizada: azul profundo como base, dorado solo
+   como detalle. Fondos claros y sombras discretas.
+========================================================= */
+
+.ventas-shell {
+  --v-navy: #0a2342;
+  --v-navy-800: #11376b;
+  --v-blue: #0f5fb8;
+  --v-blue-deep: #0c4287;
+  --v-blue-soft: #e8f0fa;
+  --v-gold: #f2b81f;
+  --v-gold-soft: #fdf3d4;
+  --v-gold-ink: #1c2b44;
+
+  --v-bg: #f4f7fb;
+  --v-surface: #ffffff;
+  --v-line: #dbe5f0;
+  --v-text: #0f2133;
+  --v-muted: #5a6b80;
+
+  --v-radius: 18px;
+  --v-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+
+  display: flex;
+  min-height: 100vh;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--v-text);
+  background: var(--v-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ventas-shell *,
+.ventas-shell *::before,
+.ventas-shell *::after {
+  box-sizing: border-box;
+}
+
+/* El ancho y el margen del contenido siguen viniendo de
+   .compras-main / .full (dashboardCompras.css), que se
+   ajustan al ancho del menú lateral. Aquí solo se pinta. */
+.ventas-shell .ventas-main {
+  background: var(--v-bg);
+  padding-top: clamp(20px, 3vw, 32px);
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.ventas-shell :focus-visible {
+  outline: 3px solid var(--v-blue);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   CABECERA
+========================================================= */
+.ventas-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 clamp(20px, 3vw, 12px);
+  padding: clamp(24px, 3.5vw, 5px) clamp(22px, 3.5vw, 40px);
+  border-radius: 22px;
+  color: #ffffff;
+  background: linear-gradient(105deg, #0f5fb8 0%, #0c4287 62%, #0e5ea6 100%);
+  box-shadow: 0 14px 34px rgba(10, 35, 66, 0.16);
+  transition: padding-left 0.3s var(--v-ease);
+}
+
+/* Círculos translúcidos de fondo */
+.ventas-hero::before,
+.ventas-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ventas-hero::before {
+  width: clamp(120px, 16vw, 200px);
+  aspect-ratio: 1;
+  right: 6%;
+  top: -30%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ventas-hero::after {
+  width: clamp(260px, 36vw, 480px);
+  aspect-ratio: 1;
+  right: -10%;
+  bottom: -120%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Cuando el menú está cerrado deja espacio al botón de abrir */
+.ventas-hero--offset {
+  padding-left: clamp(70px, 8vw, 92px);
+}
+
+.ventas-title {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.ventas-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--v-gold);
+}
+
+.ventas-subtitle {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* =========================================================
+   ACCESOS
+========================================================= */
+.ventas-section {
+  margin: 0;
+}
+
+.ventas-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.ventas-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 22px 22px 20px;
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-radius);
+  background: var(--v-surface);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s var(--v-ease), box-shadow 0.3s var(--v-ease),
+    border-color 0.3s var(--v-ease);
+}
+
+/* Barra dorada lateral que aparece al pasar el mouse */
+.ventas-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--v-gold);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--v-ease);
+}
+
+.ventas-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9d9ec;
+  box-shadow: 0 16px 32px rgba(10, 35, 66, 0.1);
+}
+
+.ventas-card:hover::before {
+  transform: scaleY(1);
+}
+
+.ventas-card-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--v-blue-soft);
+  color: var(--v-blue);
+  transition: background-color 0.3s var(--v-ease), color 0.3s var(--v-ease);
+}
+
+.ventas-card:hover .ventas-card-icon {
+  background: var(--v-blue);
+  color: #ffffff;
+}
+
+.ventas-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ventas-card-body h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v-navy-800);
+}
+
+.ventas-card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--v-muted);
+}
+
+.ventas-card-go {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--v-gold-soft);
+  color: var(--v-gold-ink);
+  transition: transform 0.3s var(--v-ease), background-color 0.3s var(--v-ease);
+}
+
+.ventas-card:hover .ventas-card-go {
+  background: var(--v-gold);
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 720px) {
+  .ventas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ventas-card {
+    padding: 18px 16px;
+  }
+
+  .ventas-hero--offset {
+    padding-left: clamp(22px, 6vw, 40px);
+    padding-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventas-shell *,
+  .ventas-shell *::before,
+  .ventas-shell *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

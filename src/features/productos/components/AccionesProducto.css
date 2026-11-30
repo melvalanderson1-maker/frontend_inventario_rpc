@@ -1,0 +1,78 @@
+.acciones-producto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.accion-btn:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.accion-ver:hover {
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.accion-editar:hover {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #b45309;
+}
+
+.accion-eliminar:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* Campos de solo lectura en el modal "Ver" */
+.modal input[readonly],
+.modal textarea[readonly] {
+  background: #f8fafc;
+  cursor: default;
+}
+
+/* Botones más grandes en pantallas táctiles */
+@media (pointer: coarse) {
+  .accion-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Contenedor de los modales: empieza al lado del sidebar */
+.ap-portal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1500;
+  transform: translateZ(0); /* hace que el modal "fixed" se mida contra este contenedor */
+  transition: left 0.3s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+/* Escritorio: con el menú abierto, el modal queda a su derecha */
+@media (min-width: 769px) {
+  html.sb-open .ap-portal {
+    left: var(--v-menu-w, 256px);
+  }
+}

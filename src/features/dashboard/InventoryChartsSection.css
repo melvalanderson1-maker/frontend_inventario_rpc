@@ -1,0 +1,137 @@
+/* ===== LAYOUT: Valor / Entradas / Salidas en la MISMA fila y mismo tamaño ===== */
+.inventory-dashboard .charts-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+/* hace que las 2 tarjetas de la derecha sean hijas directas del grid (sin tocar el JSX) */
+.inventory-dashboard .charts-right { display: contents; }
+
+.inventory-dashboard .charts-grid {
+  grid-template-columns: minmax(0, 1fr);   /* móvil y tablet: 1 columna */
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 1024px) {              /* laptop y pantallas grandes */
+  .inventory-dashboard .charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== TARJETAS ===== */
+.inventory-dashboard .charts-layout .chart-card,
+.inventory-dashboard .charts-grid .chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, #f7fafe 0%, #e9f1fb 100%);
+  border: 1px solid #dbe3ee;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(17, 55, 107, 0.04);
+  transform: none;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.inventory-dashboard .charts-layout .chart-card:hover,
+.inventory-dashboard .charts-grid .chart-card:hover {
+  border-color: #c3d1e3;
+  box-shadow: 0 8px 20px rgba(17, 55, 107, 0.08);
+}
+.inventory-dashboard .charts-grid .chart-card.chart-active {
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 4px rgba(15, 95, 184, 0.18);
+  transform: none;
+}
+
+.inventory-dashboard .chart-card h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #11376b;
+}
+.inventory-dashboard .chart-header h3 { margin: 0; }
+
+/* puntito de color junto al título (azul / verde / rojo) */
+.inventory-dashboard .charts-layout .chart-card h3::before {
+  content: "";
+  width: 8px; height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #0f5fb8;
+}
+.inventory-dashboard .charts-right .chart-card:nth-child(1) h3::before { background: #22a35a; }
+.inventory-dashboard .charts-right .chart-card:nth-child(2) h3::before { background: #e25b5b; }
+
+/* ===== ALTURAS (las 3 de línea idénticas, fluidas) ===== */
+.inventory-dashboard .charts-layout .chart-body {
+   height: clamp(200px, 20vw, 250px);
+  flex: none;
+}
+.inventory-dashboard .charts-grid .chart-body {
+  height: clamp(240px, 24vw, 300px);
+  flex: none;
+}
+
+.inventory-dashboard .charts-loading { padding: 20px; color: #7a889c; }
+
+/* ===== BOTONES Mayor / Menor / tamaño ===== */
+.inventory-dashboard .chart-header { gap: 8px 12px; margin-bottom: 12px; }
+.inventory-dashboard .chart-buttons button,
+.inventory-dashboard .chart-buttons select {
+  height: 30px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #dbe3ee;
+  border-radius: 999px;
+  background: #f4f7fb;
+  color: #4a5c75;
+  font-size: 12px;
+  font-weight: 600;
+  transform: none;
+}
+.inventory-dashboard .chart-buttons select { background: #fff; padding: 0 8px; }
+.inventory-dashboard .chart-buttons button:not(.btn-active):hover:not(:disabled) {
+  background: #e8f0fa;
+  border-color: #c3d1e3;
+  color: #0f5fb8;
+}
+.inventory-dashboard .chart-buttons button.btn-active,
+.inventory-dashboard .chart-buttons button.btn-active:hover {
+  background: #0f5fb8;
+  border-color: #0f5fb8;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ===== PAGINACIÓN de las tarjetas ===== */
+.inventory-dashboard .charts-grid .pagination-controls { margin-top: 12px; gap: 12px; }
+.inventory-dashboard .charts-grid .pagination-controls span {
+  font-size: 12px; font-weight: 700; color: #7a889c;
+}
+.inventory-dashboard .charts-grid .pagination-controls button {
+  padding: 6px 12px;
+  border: 1px solid #dbe3ee;
+  border-radius: 999px;
+  background: #f4f7fb;
+  color: #11376b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.inventory-dashboard .charts-grid .pagination-controls button:hover:not(:disabled) {
+  background: #e8f0fa;
+  color: #0f5fb8;
+}
+
+/* ===== MÓVIL ===== */
+@media (max-width: 480px) {
+  .inventory-dashboard .charts-layout .chart-card,
+  .inventory-dashboard .charts-grid .chart-card { padding: 12px 14px; border-radius: 14px; }
+  .inventory-dashboard .charts-layout .chart-body { height: 220px; }
+  .inventory-dashboard .charts-grid .chart-body { height: 280px; }
+}

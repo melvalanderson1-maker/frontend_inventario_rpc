@@ -1,0 +1,273 @@
+/* =========================================================
+   LAYOUT ÚNICO - GRUPO RPC
+   Reemplaza: DashboardVentas.css + ModuloLayout.css y las reglas
+   de .compras-main / .full para este layout.
+   Importar en AppLayout.jsx:
+     import "./Sidebar.css";
+     import "./layout.css";
+   El ancho del menú se define aquí UNA sola vez: --v-menu-w.
+========================================================= */
+
+.ventas-shell,
+.inventory-dashboard,
+.charts-layout {
+  --rpc-bg: #f4f7fb;
+  --rpc-card: #ffffff;
+  --rpc-tile: #e8f0fa;
+  --rpc-blue: #0f5fb8;
+  --rpc-blue-dark: #0c4c94;
+  --rpc-navy: #11376b;
+  --rpc-gold: #f2b81f;
+  --rpc-gold-dark: #c99700;
+  --rpc-cream: #fdf3d4;
+  --rpc-text: #4a5c75;
+  --rpc-muted: #7a889c;
+  --rpc-border: #dbe3ee;
+  --rpc-ok: #15803d;
+  --rpc-bad: #dc2626;
+  --rpc-shadow: 0 6px 18px rgba(17, 55, 107, 0.07);
+  --rpc-shadow-lg: 0 14px 30px rgba(17, 55, 107, 0.14);
+  --rpc-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+/* =========================================================
+   SHELL
+========================================================= */
+.ventas-shell {
+  --v-menu-w: 256px; /* ancho del sidebar: lo usan Sidebar.css y el contenido */
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--rpc-bg);
+  color: var(--rpc-text);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ventas-shell *,
+.ventas-shell *::before,
+.ventas-shell *::after {
+  box-sizing: border-box;
+}
+
+.ventas-shell :focus-visible {
+  outline: 3px solid rgba(15, 95, 184, 0.4);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   CONTENIDO JUNTO AL SIDEBAR
+========================================================= */
+.ventas-shell .ventas-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: var(--v-menu-w);
+  width: calc(100% - var(--v-menu-w));
+  padding: clamp(16px, 2.2vw, 28px);
+  padding-bottom: clamp(24px, 4vw, 48px);
+  overflow-x: visible; /* antes hidden: recortaba tablas y sombras */
+  transition: margin-left 0.3s var(--rpc-ease), width 0.3s var(--rpc-ease);
+}
+
+/* Menú cerrado: todo el ancho (antes el width se quedaba en -240px) */
+.ventas-shell .ventas-main.full {
+  margin-left: 0;
+  width: 100%;
+  padding-top: 30; /* espacio para el botón de abrir menú */
+}
+
+/* Nada dentro del contenido puede ensanchar la página */
+.ventas-shell .ventas-main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+
+/* Círculo crema translúcido, como en las tarjetas del dashboard */
+.ventas-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -40px;
+  top: -60%;
+  width: clamp(160px, 24vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(253, 243, 212, 0.12);
+  pointer-events: none;
+}
+
+/* El botón de abrir menú ya tiene su espacio en padding-top del main */
+.ventas-hero--offset {
+  padding-left: clamp(20px, 3vw, 32px);
+}
+
+.ventas-title {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.ventas-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--rpc-gold);
+}
+
+/* =========================================================
+   ACCESOS RÁPIDOS
+========================================================= */
+.ventas-section {
+  margin: 0;
+}
+
+.ventas-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.ventas-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 20px 20px 22px;
+  border: 1px solid var(--rpc-border);
+  border-radius: 18px;
+  background: var(--rpc-card);
+  box-shadow: var(--rpc-shadow);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s var(--rpc-ease), box-shadow 0.3s var(--rpc-ease),
+    border-color 0.3s var(--rpc-ease);
+}
+
+/* Barra dorada lateral: aparece al pasar el mouse */
+.ventas-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--rpc-gold);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--rpc-ease);
+}
+
+.ventas-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9d9ec;
+  box-shadow: var(--rpc-shadow-lg);
+}
+
+.ventas-card:hover::before {
+  transform: scaleY(1);
+}
+
+.ventas-card-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--rpc-tile);
+  color: var(--rpc-blue);
+  transition: background-color 0.3s var(--rpc-ease), color 0.3s var(--rpc-ease);
+}
+
+.ventas-card:hover .ventas-card-icon {
+  background: var(--rpc-blue);
+  color: #ffffff;
+}
+
+.ventas-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ventas-card-body h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--rpc-navy);
+}
+
+.ventas-card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--rpc-muted);
+}
+
+.ventas-card-go {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--rpc-cream);
+  color: var(--rpc-navy);
+  transition: transform 0.3s var(--rpc-ease), background-color 0.3s var(--rpc-ease);
+}
+
+.ventas-card:hover .ventas-card-go {
+  background: var(--rpc-gold);
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Celular / tablet: el menú flota sobre el contenido */
+@media (max-width: 768px) {
+  .ventas-shell .ventas-main,
+  .ventas-shell .ventas-main.full {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ventas-shell .ventas-main {
+    padding-inline: 12px;
+  }
+
+  .ventas-hero {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .ventas-card {
+    padding: 16px 14px 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventas-shell *,
+  .ventas-shell *::before,
+  .ventas-shell *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

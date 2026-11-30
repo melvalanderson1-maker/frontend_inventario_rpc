@@ -2,8 +2,57 @@ import React, { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import PublicHeader from "../components/layout/PublicHeader";
-import PublicFooter from "../components/layout/PublicFooter";
 import "./Login.css";
+
+/* Iconos en línea (sin dependencias externas) */
+const IconMail = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m4 7.5 8 6 8-6" />
+  </svg>
+);
+
+const IconUser = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6" />
+  </svg>
+);
+
+const IconLock = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+  </svg>
+);
+
+const IconEye = ({ off }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+    <circle cx="12" cy="12" r="3" />
+    {off && <path d="M4 4l16 16" />}
+  </svg>
+);
+
+const IconBox = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+    <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+  </svg>
+);
+
+const IconChart = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </svg>
+);
+
+const IconShield = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z" />
+    <path d="m9 12 2.2 2.2L15.5 10" />
+  </svg>
+);
 
 export default function Login() {
 
@@ -16,11 +65,12 @@ export default function Login() {
   });
 
   const [status, setStatus] = useState("idle");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
 
     e.preventDefault();
-    if (status === "loading") return;
+    if (status === "loading" || status === "success") return;
 
     setStatus("loading");
 
@@ -38,7 +88,7 @@ export default function Login() {
         switch (user.rol) {
 
           case "ADMIN_MAX":
-            navigate("/dashboard/admin");
+            navigate("/app", { replace: true });
             break;
 
           case "ADMIN_COMPRAS":
@@ -57,18 +107,6 @@ export default function Login() {
             navigate("/ventas");
             break;
 
-          case "DOCENTE":
-            navigate("/dashboard/docente");
-            break;
-
-          case "SECRETARIA":
-            navigate("/dashboard/secretaria");
-            break;
-
-          case "ESTUDIANTE":
-            navigate("/dashboard/estudiante");
-            break;
-
           default:
             navigate("/");
 
@@ -82,126 +120,163 @@ export default function Login() {
 
       setTimeout(() => {
         setStatus("idle");
-      }, 2000);
+      }, 2500);
 
     }
 
   };
 
+  const buttonLabel = {
+    idle: "Ingresar al sistema",
+    loading: "Verificando",
+    error: "Ingresar al sistema",
+    success: "Acceso correcto"
+  }[status];
+
   return (
 
     <div className="login-page">
 
-      <PublicHeader />
+      <PublicHeader showTopbar={false} />
 
       <main className="login-main">
 
         <div className="login-container">
 
-
           {/* PANEL IZQUIERDO */}
 
-          <div className="login-left">
+          <section className="login-left">
 
-            <div className="platform-badge">
+            <span className="platform-badge">
               Plataforma empresarial activa
-            </div>
+            </span>
 
             <h1 className="login-title">
               Sistema de Inventarios
             </h1>
 
             <p className="login-description">
-              Plataforma empresarial para la gestión inteligente de inventarios,
-              control operativo y análisis estratégico en tiempo real.
+              Gestión inteligente de inventarios, control operativo y análisis
+              estratégico en tiempo real.
             </p>
+            
 
+            <ul className="login-features">
+              <li>
+                <span className="feature-icon"><IconBox /></span>
+                Control de stock y movimientos
+              </li>
+              <li>
+                <span className="feature-icon"><IconChart /></span>
+                Indicadores en tiempo real
+              </li>
+              <li>
+                <span className="feature-icon"><IconShield /></span>
+                Acceso seguro según tu rol
+              </li>
+            </ul>
 
-          </div>
+          </section>
 
+          {/* FORMULARIO */}
 
-
-          {/* LOGIN */}
-
-          <div className="login-right">
+          <section className="login-right">
 
             <form className="login-panel" onSubmit={handleSubmit}>
 
-              <h2>Acceso al sistema</h2>
-
-              <p className="login-subtitle">
-                Ingrese sus credenciales para continuar
-              </p>
-
-
-              <div className="input-group">
-
-                <label>Correo corporativo</label>
-
-                <input
-                  type="email"
-                  placeholder="usuario@empresa.com"
-                  value={form.correo}
-                  onChange={(e) =>
-                    setForm({ ...form, correo: e.target.value })
-                  }
-                  required
-                />
-
-              </div>
-
+              <header className="login-panel-head">
+                <h2>Acceso al sistema</h2>
+                <p className="login-subtitle">
+                  Ingresa tus credenciales para continuar
+                </p>
+              </header>
 
               <div className="input-group">
 
-                <label>Contraseña</label>
+                <label htmlFor="login-correo">Correo corporativo</label>
 
-                <input
-                  type="password"
-                  placeholder="Ingrese su contraseña"
-                  value={form.password}
-                  onChange={(e) =>
-                    setForm({ ...form, password: e.target.value })
-                  }
-                  required
-                />
+                <div className="login-field">
+                  <span className="login-field-icon"><IconUser /></span>
+                  <input
+                    id="login-correo"
+                    type="email"
+                    autoComplete="username"
+                    placeholder="usuario@empresa.com"
+                    value={form.correo}
+                    onChange={(e) =>
+                      setForm({ ...form, correo: e.target.value })
+                    }
+                    required
+                  />
+                </div>
 
               </div>
 
+              <div className="input-group">
+
+                <label htmlFor="login-password">Contraseña</label>
+
+                <div className="login-field">
+                  <span className="login-field-icon"><IconLock /></span>
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    placeholder="Ingresa tu contraseña"
+                    value={form.password}
+                    onChange={(e) =>
+                      setForm({ ...form, password: e.target.value })
+                    }
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="login-field-toggle"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  >
+                    <IconEye off={showPassword} />
+                  </button>
+                </div>
+
+              </div>
 
               <button
                 type="submit"
-                className="login-btn"
-                disabled={status === "loading"}
+                className={`login-btn ${status === "success" ? "is-success" : ""}`}
+                disabled={status === "loading" || status === "success"}
               >
-
-                {status === "loading"
-                  ? <span className="spinner"></span>
-                  : "Ingresar al sistema"}
-
+                {status === "loading" && <span className="spinner" aria-hidden="true"></span>}
+                <span>{buttonLabel}</span>
               </button>
 
-
-              {status === "error" && (
-
-                <div className="error-msg">
-                  No fue posible iniciar sesión
-                </div>
-
-              )}
+              <div className="login-feedback" role="alert" aria-live="polite">
+                {status === "error" && (
+                  <div className="error-msg">
+                    Correo o contraseña incorrectos. Revisa tus datos e inténtalo de nuevo.
+                  </div>
+                )}
+              </div>
 
               <div className="login-terms">
-                Uso exclusivo para personal autorizado
+                <IconLock />
+                <span>Uso exclusivo para personal autorizado</span>
               </div>
 
             </form>
 
-          </div>
+          </section>
 
         </div>
 
       </main>
 
-      <PublicFooter />
+      {/* FOOTER RESUMIDO */}
+
+      <footer className="login-footer">
+        <p>© 2026 GRUPO RPC. Todos los derechos reservados.</p>
+        <p>Productos de limpieza para tu hogar y negocio</p>
+      </footer>
 
     </div>
 

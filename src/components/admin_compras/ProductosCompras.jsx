@@ -7,12 +7,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import EditAndDelete from "./productos/EditAndDelete";
 import DeleteProducto from "./productos/DeleteProducto";
 
-
-
 import "./ProductosCompras.css";
 import { useRef } from "react";
-
-
 
 
 // =========================
@@ -27,9 +23,6 @@ function normalizarTexto(texto = "") {
     .replace(/\s+/g, " ")
     .trim();
 }
-
-
-
 
 
 function extraerTokens(texto) {
@@ -213,8 +206,6 @@ function scoreMedidasFlexible(medidasBuscadas, textoProducto) {
 
 
 
-
-
 function coincideCodigo(p, textoBusqueda) {
   const busquedaNorm = normalizarTexto(textoBusqueda);
 
@@ -235,8 +226,6 @@ function coincideCodigo(p, textoBusqueda) {
 }
 
 
-
-
 export default function ProductosCompras() {
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -247,11 +236,7 @@ export default function ProductosCompras() {
   const [categoria, setCategoria] = useState(searchParams.get("categoria") || "todas");
   const [productos, setProductos] = useState([]);
 
-
-
   const [productoEditar, setProductoEditar] = useState(null);
-
-
 
 
   const [categorias, setCategorias] = useState([]);
@@ -263,10 +248,6 @@ export default function ProductosCompras() {
   const ultimoTotalHablado = useRef(null);
 
   const [productoEliminar, setProductoEliminar] = useState(null);
-
-
-
-
 
     function activarVoz() {
   const SpeechRecognition =
@@ -361,8 +342,6 @@ export default function ProductosCompras() {
       
       const coloresDetectados = detectarColoresDesdeTexto(palabras);
 
-      
-
       const descripcion = normalizarTexto(
         `${p.descripcion || ""} ${p.marca || ""} ${p.modelo || ""}`
       );
@@ -402,13 +381,6 @@ export default function ProductosCompras() {
       }
 
 
-
-
-     
-
-
-
-
       // 🚨 FILTRO DURO POR COLOR
       if (coloresDetectados.length > 0) {
         const tieneColor = coloresDetectados.some(color =>
@@ -419,13 +391,6 @@ export default function ProductosCompras() {
           return null;
         }
       }
-
-
-
-
-
-
-
 
 
       // 🔹 Palabras (orden no importa)
@@ -474,9 +439,6 @@ export default function ProductosCompras() {
 
     return score >= 40 ? { ...p, score } : null;
 
-
-
-
   })
   .filter(Boolean)
   .sort((a, b) => b.score - a.score);
@@ -509,13 +471,6 @@ export default function ProductosCompras() {
     return () => clearTimeout(handler);
   }, [productosFiltrados.length, search]);
 
-
-
-
-
-
-
-
   return (
     <div className="productos-container">
       <div className="productos-header">
@@ -527,9 +482,6 @@ export default function ProductosCompras() {
       </div>
 
       <div className="productos-filtros">
-
-      
-       
 
       {/* 🔍 BUSCADOR */}
       <div className="filtro-busqueda">
@@ -560,9 +512,6 @@ export default function ProductosCompras() {
           🎤
         </button>
       </div>
-
-
-
 
         {/* SELECT tipoProducto */}
         <select

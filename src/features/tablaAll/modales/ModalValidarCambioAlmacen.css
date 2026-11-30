@@ -1,0 +1,347 @@
+/* Modal Validar cambio de almacén */
+.pv-overlay {
+  --pp-accent: #0f5fb8;
+  --pp-accent-hover: #0c4c94;
+  --pp-accent-soft: #e8f0fa;
+  --pp-navy: #11376b;
+  --pp-gold: #f2b81f;
+  --pp-cream: #fdf3d4;
+  --pp-surface: #f4f7fb;
+  --pp-border: #dbe3ee;
+  --pp-border-strong: #c3d1e3;
+  --pp-body: #4a5c75;
+  --pp-muted: #7a889c;
+  --pp-ring: rgba(15, 95, 184, 0.18);
+  --pp-ok: #15803d;
+  --pp-ok-bg: #e7f6ec;
+  --pp-radius: 16px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(17, 55, 107, 0.45);
+}
+
+.pv-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 880px;
+  max-height: calc(100dvh - 32px);
+  background: #fff;
+  border: 1px solid var(--pp-border);
+  border-top: 4px solid var(--pp-ok);
+  border-radius: var(--pp-radius);
+  box-shadow: 0 20px 50px rgba(17, 55, 107, 0.25);
+  overflow: hidden;
+}
+
+/* ---- Cabecera ---- */
+.pv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--pp-border);
+}
+.pv-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+.pv-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pp-ok);
+  background: var(--pp-ok-bg);
+  border-radius: 999px;
+}
+
+/* ---- Cuerpo con scroll interno ---- */
+.pv-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 22px;
+}
+
+.pv-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.pv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--pp-border);
+  border-radius: 12px;
+  min-width: 0;
+}
+.pv-section-origen {
+  background: var(--pp-surface);
+}
+.pv-section-destino {
+  background: #fff;
+  border-color: var(--pp-border-strong);
+}
+.pv-section-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pp-accent);
+}
+
+/* ---- Campos ---- */
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pv-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pv-field-full {
+  grid-column: 1 / -1;
+}
+/* Los controles de SelectOrInput no pueden ser más anchos que su campo */
+/* ===== SelectOrInput dentro del modal ===== */
+.pv-field .field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Mismo label que "Cantidad" */
+.pv-field .field > label {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pp-body);
+}
+
+.pv-field .select-container {
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+/* Select e input "nuevo": mismo aspecto, ajustados al campo */
+.pv-field .select-container select,
+.pv-field .select-container input {
+  width: 100%;
+  max-width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pp-navy);
+  background-color: #fff;
+  border: 1px solid var(--pp-border-strong);
+  border-radius: 10px;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Flecha propia en lugar de la del navegador */
+.pv-field .select-container select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%230f5fb8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.pv-field .select-container select option {
+  font-size: 14px;
+  color: var(--pp-navy);
+}
+
+.pv-field .select-container select:hover,
+.pv-field .select-container input:hover {
+  border-color: var(--pp-accent);
+}
+.pv-field .select-container select:focus,
+.pv-field .select-container input:focus {
+  border-color: var(--pp-accent);
+  box-shadow: 0 0 0 3px var(--pp-ring);
+}
+
+/* "+ Crear nuevo" y "← Volver a lista" como botones pequeños tipo píldora */
+.pv-field .crear-nuevo,
+.pv-field .volver-select {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.pv-field .crear-nuevo {
+  color: var(--pp-accent) !important;
+  background: var(--pp-accent-soft);
+}
+.pv-field .crear-nuevo:hover {
+  background: #d3e3f7;
+}
+.pv-field .volver-select {
+  color: #a16207 !important;
+  background: var(--pp-cream);
+}
+.pv-field .volver-select:hover {
+  background: #fbe8a8;
+}
+.pv-label {
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pp-body);
+}
+
+.pv-input,
+.pv-select,
+.pv-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--pp-navy);
+  background: #fff;
+  border: 1px solid var(--pp-border-strong);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pv-input:focus,
+.pv-select:focus,
+.pv-textarea:focus {
+  border-color: var(--pp-accent);
+  box-shadow: 0 0 0 3px var(--pp-ring);
+}
+.pv-input:disabled,
+.pv-select:disabled {
+  color: var(--pp-body);
+  background: var(--pp-surface);
+  border-color: var(--pp-border);
+  cursor: not-allowed;
+}
+.pv-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.pv-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--pp-muted);
+}
+
+/* Cantidad destacada */
+.pv-qty {
+  font-weight: 700;
+  height: 40px;
+  background: var(--pp-cream);
+  border-color: var(--pp-gold);
+}
+
+/* ---- Observaciones ---- */
+.pv-obs {
+  margin-top: 16px;
+}
+
+/* ---- Pie fijo ---- */
+.pv-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--pp-border);
+  background: #fff;
+}
+.pv-btn {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+.pv-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pv-btn-cancel {
+  color: var(--pp-accent);
+  background: var(--pp-accent-soft);
+  border: 1px solid var(--pp-border-strong);
+}
+.pv-btn-cancel:hover:not(:disabled) {
+  background: var(--pp-border);
+}
+.pv-btn-ok {
+  color: #fff;
+  background: var(--pp-ok);
+  border: 1px solid var(--pp-ok);
+}
+.pv-btn-ok:hover:not(:disabled) {
+  background: #116a32;
+}
+
+/* ---- Tablet: columnas apiladas, campos en 2 col ---- */
+@media (max-width: 760px) {
+  .pv-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Celular ---- */
+@media (max-width: 520px) {
+  .pv-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .pv-card {
+    max-height: 100dvh;
+    border-radius: 16px 16px 0 0;
+  }
+  .pv-header,
+  .pv-body,
+  .pv-actions {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .pv-grid {
+    grid-template-columns: 1fr;
+  }
+  .pv-actions {
+    flex-direction: column-reverse;
+  }
+  .pv-btn {
+    width: 100%;
+  }
+}

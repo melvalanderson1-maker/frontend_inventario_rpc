@@ -1,179 +1,625 @@
-/* ==============================
-   ERP Public Header - Premium Fusion
-============================== */
+/* =========================================================
+   PUBLIC HEADER
+   Tema: Productos de limpieza
+   Estilo: corporativo / moderno / flotante
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --erp-blue-dark: #ffffff;
-   --erp-gold: #0817df;
-  --erp-blue-main: #ffffff;
+  /* Azules de la web */
+  --clean-blue-dark: #0c4287;
+  --clean-blue: #0f5fb8;
+  --clean-blue-light: #0e5ea6;
+  /* Dorado de acento (el nombre "cyan" se mantiene solo para no tocar el resto) */
+  --clean-cyan: #f2b81f;
+  --clean-cyan-light: #f4f7fb;
 
- 
-  --erp-light: #f8fafc;
-  --erp-text: #000dff;
+  --royal-a: #0f5fb8;
+  --royal-b: #0c4287;
+  --royal-c: #0e5ea6;
+  /* Dorado de acento (amarillo suavizado del logo) */
+  --header-gold: #f2b81f;
+  --header-gold-light: #f7cd55;
+  /* Texto oscuro sobre el botón dorado */
+  --header-navy: #1c2b44;
+
+  --header-white: #ffffff;
+  --header-text: #0a2342;
+  --header-muted: #53697a;
+
+  --header-shadow: 0 10px 30px rgba(10, 35, 66, 0.14);
+  --header-radius: 18px;
 }
 
-/* ==============================
-   HEADER
-============================== */
+/* =========================================================
+   BARRA PROMOCIONAL SUPERIOR
+========================================================= */
+.header-promo {
+  width: 100%;
+  min-height: 48px;
+  background: linear-gradient(100deg, var(--clean-blue-light) 0%, var(--clean-blue) 45%, var(--clean-blue-dark) 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1100;
+  overflow: hidden;
+}
+
+.header-promo::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -220px;
+  left: 12%;
+}
+
+.header-promo::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  bottom: -300px;
+  right: 12%;
+}
+
+.header-promo-content {
+  width: min(1240px, calc(100% - 40px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+}
+
+.promo-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.promo-text { font-weight: 600; }
+.promo-highlight { color: var(--header-gold-light); font-weight: 700; }
+
+/* ---------- Escoba, recogedor y tacho en la barra superior ---------- */
+.promo-tools {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 20px);
+  pointer-events: none;
+}
+
+.promo-tools--left  { left: clamp(10px, 3vw, 48px); }
+
+.tool {
+  display: block;
+  height: auto;
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+/* Escoba: barre de lado a lado hacia el recogedor */
+.broom {
+  width: 24px;
+  transform-origin: 50% 0;           /* gira desde la punta del palo */
+  animation: broomSweep 2.2s ease-in-out infinite;
+}
+
+/* Recogedor: se mece suavemente apoyado en su base */
+.dustpan {
+  width: 34px;
+  transform-origin: 90% 100%;
+  animation: dustpanRock 2.2s ease-in-out infinite;
+}
+
+/* Tacho: la tapa se abre y se cierra */
+.bin {
+  width: 24px;
+}
+
+.bin-lid {
+  transform-origin: 4.5px 9px;       /* bisagra en la esquina izquierda de la tapa */
+  animation: binLid 2.6s ease-in-out infinite;
+}
+
+@keyframes broomSweep {
+  0%, 100% { transform: translateX(-10px) rotate(-16deg); }
+  50%      { transform: translateX(10px)  rotate(16deg); }
+}
+
+@keyframes dustpanRock {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-4deg); }
+}
+
+@keyframes binLid {
+  0%, 100%  { transform: rotate(0deg); }
+  35%, 65%  { transform: rotate(-26deg); }
+}
+
+.promo-button {
+  margin-left: 8px;
+  padding: 7px 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--clean-blue-dark);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.promo-button:hover {
+  transform: translateY(-1px);
+  background: #f4f7fb;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   HEADER PRINCIPAL
+========================================================= */
 .public-header {
-  background: linear-gradient(90deg, var(--erp-blue-dark), var(--erp-blue-main));
-  color: #fff;
-  padding: 14px 0;
-  padding: 8px 0;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(20, 70, 130, 0.08);
+  transition: all 0.35s ease;
 }
 
-/* ==============================
-   CONTENEDOR (Mantenemos GRID del original)
-============================== */
-.public-header .container {
-  display: grid;
-  grid-template-columns: 1fr auto; /* Marca izquierda | Nav derecha */
-  align-items: center;
-  max-width: 1200px;
+.public-header-scrolled {
+  width: min(1240px, calc(100% - 40px));
+  margin: 14px auto 0;
+  border-radius: var(--header-radius);
+  border: 1px solid rgba(15, 72, 145, 0.10);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 35px rgba(9, 55, 115, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.header-inner {
+  min-height: 76px;
+  width: min(1240px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 0 24px;
-  gap: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  transition: min-height 0.3s ease;
 }
 
-/* ==============================
-   BRAND
-============================== */
+.public-header-scrolled .header-inner {
+  min-height: 80px;
+  width: calc(100% - 32px);
+}
+
+/* =========================================================
+   MARCA / LOGO
+========================================================= */
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: .5px;
+  gap: 11px;
   text-decoration: none;
-  color: #fcfcfc;
-  justify-self: start;
+  flex-shrink: 0;
 }
 
 .logo {
-  width: 110px;
-  height: auto;
+  width: 155px;
+  height: 80px;
   object-fit: contain;
-  transition: transform .3s ease;
-}
-.brand:hover .logo {
-  transform: scale(1.05);
+  transition: transform 0.3s ease, width 0.3s ease;
 }
 
-/* ==============================
-   NAV (alineado a la derecha)
-============================== */
+.brand:hover .logo { transform: scale(1.04); }
+
+.public-header-scrolled .logo {
+  width: 145px;
+  height: 68px;
+}
+
+/* =========================================================
+   NAVEGACIÓN (Escritorio por defecto)
+========================================================= */
 .nav {
   display: flex;
-  justify-content: flex-end;
-  gap: 20px;
   align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
 }
 
-/* Links normales */
 .nav a {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--header-text);
   text-decoration: none;
-  color: #000000;
-  font-weight: 500;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: all .25s ease;
-}
-
-.nav a:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-/* CTA BUTTON */
-.nav .btn {
-  background: var(--erp-gold);
-  color: var(--erp-blue-dark);
-  padding: 8px 18px;
-  border-radius: 8px;
+  font-size: 14px;
   font-weight: 600;
-  transition: all .25s ease;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
-.nav .btn:hover {
-  background: #06229e;
-  color: #fff;
-  border-bottom: #f8fafc;
- 
+/* Negrita fija: ninguna otra hoja (login, global) la puede quitar */
+.public-header .nav a,
+.public-header .nav a.nav-login {
+  font-family: inherit;
+  font-weight: 800 !important;
+}
+
+.nav a:not(.nav-login)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--clean-cyan);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav a:not(.nav-login):hover {
+  color: var(--clean-blue);
+  background: var(--surface-soft, #f4f7fb);
+}
+
+.nav a:not(.nav-login):hover::after { transform: scaleX(1); }
+
+/* Botón "Inicia sesión" (se sube la especificidad en lugar de usar !important) */
+.nav a.nav-login {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 19px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--clean-blue) 0%, var(--clean-blue-dark) 100%);
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(21, 72, 140, 0.24);
+}
+
+.nav a.nav-login:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 20px rgba(21, 72, 140, 0.32);
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
-
-/* Tablets */
-@media (max-width: 1024px) {
-  .public-header .container {
-    grid-template-columns: 1fr auto; /* mantener orden */
-  }
-
-  .nav {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .brand {
-    font-size: 19px;
-  }
-
-  .nav a,
-  .nav .btn {
-    font-size: 14px;
-    padding: 7px 12px;
-  }
+/* Fondo oscuro del menú móvil: oculto en escritorio */
+.nav-overlay {
+  display: none;
 }
 
-/* Tablets pequeñas y móviles */
-@media (max-width: 768px) {
-  .public-header .container {
-    grid-template-columns: 1fr 1fr; /* mismo comportamiento que tu versión original */
+/* =========================================================
+   BOTÓN HAMBURGUESA (oculto en escritorio)
+   Selectores reforzados para que ningún otro CSS lo mueva
+========================================================= */
+.public-header .menu-toggle {
+  display: none;
+  position: relative;
+  inset: auto;
+  transform: none;
+  margin: 0 0 0 auto;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--royal-a) 0%, var(--royal-b) 100%);
+  box-shadow: 0 8px 18px rgba(21, 72, 140, 0.32);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1200;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.public-header .menu-toggle:focus-visible {
+  outline: 3px solid var(--header-gold);
+  outline-offset: 3px;
+}
+
+.public-header .menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 5px;
+  background: #ffffff;
+  transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+}
+
+/* La línea del medio es más corta y amarilla */
+.public-header .menu-toggle span:nth-child(2) {
+  width: 14px;
+  align-self: flex-end;
+  margin-right: 13px;
+  background: var(--header-gold);
+}
+
+/* Abierto: se convierte en una X sobre fondo translúcido */
+.public-header .menu-toggle.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+.public-header .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.public-header .menu-toggle.active span:nth-child(2) { opacity: 0; }
+.public-header .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================
+   LAPTOPS CHICAS Y TABLETS
+========================================================= */
+@media (max-width: 1000px) {
+  .header-inner { gap: 15px; }
+  .nav a { padding: 9px 10px; font-size: 13px; }
+  .nav a.nav-login { margin-left: 5px; }
+  .promo-text { display: none; }
+}
+
+/* =========================================================
+   MÓVILES (760px o menos)
+   Logo a la izquierda, botón de menú a la derecha
+========================================================= */
+@media (max-width: 760px) {
+  /* Barra superior: se muestra el texto corto en vez de quedar vacía */
+  .header-promo { min-height: 40px; }
+  .header-promo-content {
+    width: calc(100% - 24px);
+    gap: 8px;
+    font-size: 12px;
     text-align: center;
   }
 
-  .nav {
-    justify-content: center;
-    margin-top: 8px;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .nav a,
-  .nav .btn {
+  /* Header: ancho completo, sin efecto flotante ni desenfoque.
+     (backdrop-filter haría que el menú fijo se posicione dentro del header) */
+  .public-header,
+  .public-header.public-header-scrolled {
     width: 100%;
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 6px 18px rgba(9, 55, 115, 0.10);
   }
 
-  .logo {
-    width: 36px;
-    height: 36px;
+  /* Al abrir el menú, el header pasa por encima de la barra superior */
+  .public-header.is-menu-open {
+    z-index: 1300;
+  }
+
+  .header-inner,
+  .public-header-scrolled .header-inner {
+    width: calc(100% - 32px);
+    min-height: 66px;
+    gap: 12px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  /* Logo a la izquierda, con tamaño que nunca choca con el botón */
+  .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .public-header .logo,
+  .public-header-scrolled .logo {
+    width: auto;
+    height: 46px;
+    max-width: 150px;
+  }
+
+  /* Botón visible solo en móvil, a la derecha */
+  .public-header .header-inner .menu-toggle {
+    display: flex;
+  }
+
+  /* ---------- Fondo oscuro detrás del menú ---------- */
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(6, 26, 58, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ---------- Panel del menú: azul royal con círculo translúcido ---------- */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(86vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    padding: 104px 28px 36px;
+    background: linear-gradient(160deg, var(--royal-a) 0%, var(--royal-b) 60%, var(--royal-c) 100%);
+    border-radius: 28px 0 0 28px;
+    box-shadow: -16px 0 40px rgba(3, 20, 60, 0.35);
+    z-index: 1050;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.22, 0.7, 0.2, 1), visibility 0s linear 0.38s;
+  }
+
+  .nav.nav-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.38s cubic-bezier(0.22, 0.7, 0.2, 1), visibility 0s;
+  }
+
+  .nav::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    right: -60px;
+    bottom: 70px;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+  }
+
+  /* ---------- Enlaces ---------- */
+  .nav a {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .nav a:not(.nav-login):hover,
+  .nav a:not(.nav-login):focus-visible {
+    background: transparent;
+    color: var(--header-gold-light);
+  }
+
+  .nav a:not(.nav-login)::after {
+    display: none;
+  }
+
+  /* ---------- Botón "Inicia sesión" amarillo ---------- */
+  .nav a.nav-login {
+    margin: 28px 0 0;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--header-gold);
+    color: var(--header-navy);
+    font-size: 16px;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(3, 20, 60, 0.3);
+  }
+
+  .nav a.nav-login:hover {
+    background: var(--header-gold-light);
+  }
+
+  /* Entrada escalonada de los enlaces al abrir */
+  .nav.nav-open a {
+    animation: navItemIn 0.45s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  }
+  .nav.nav-open a:nth-child(1) { animation-delay: 0.08s; }
+  .nav.nav-open a:nth-child(2) { animation-delay: 0.14s; }
+  .nav.nav-open a:nth-child(3) { animation-delay: 0.20s; }
+  .nav.nav-open a:nth-child(4) { animation-delay: 0.26s; }
+  .nav.nav-open a:nth-child(5) { animation-delay: 0.32s; }
+}
+
+@keyframes navItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* Móviles pequeños */
-@media (max-width: 480px) {
-  .brand {
-    font-size: 17px;
+/* Pantallas muy pequeñas (360px o menos) */
+@media (max-width: 380px) {
+  .public-header .logo,
+  .public-header-scrolled .logo {
+    height: 40px;
+    max-width: 120px;
   }
 
-  .nav a,
-  .nav .btn {
-    font-size: 14px;
-    padding: 8px 12px;
+  .public-header .menu-toggle {
+    width: 44px;
+    height: 44px;
   }
 
-  .logo {
-    width: 32px;
-    height: 32px;
+  .public-header .menu-toggle span:nth-child(2) {
+    margin-right: 11px;
   }
+
+  .nav {
+    padding: 96px 22px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav-overlay,
+  .public-header .menu-toggle span {
+    transition-duration: 0.01ms !important;
+  }
+
+  .nav.nav-open a {
+    animation: none;
+  }
+}
+/* Tablet y celular grande: iconos un poco más chicos para no tapar el texto */
+@media (max-width: 760px) {
+  .broom,
+  .bin { width: 20px; }
+  .dustpan { width: 28px; }
+  .promo-tools { gap: 8px; }
+}
+
+/* Celular chico: se quita el recogedor para que el texto respire */
+@media (max-width: 420px) {
+  .dustpan { display: none; }
+  .promo-tools--left  { left: 8px; }
+  .promo-tools--right { right: 8px; }
+}
+
+/* Sin movimiento si el sistema lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .broom,
+  .dustpan,
+  .bin-lid { animation: none; }
 }

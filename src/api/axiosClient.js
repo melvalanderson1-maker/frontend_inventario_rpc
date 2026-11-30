@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosClient = axios.create({
-  baseURL: "https://server.gruecolimp.com"
+  baseURL: import.meta.env.VITE_API_URL
 });
 
 axiosClient.interceptors.request.use(config => {

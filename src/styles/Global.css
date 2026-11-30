@@ -10,8 +10,17 @@ body { font-family: Inter, Arial, sans-serif; margin:0; background:var(--bg); co
 a { color:inherit; }
 
 
-/* 🔒 EVITA SCROLL HORIZONTAL EN TODO EL LAYOUT */
+/* EVITA SCROLL HORIZONTAL EN TODO EL LAYOUT
+   "clip" recorta el desborde sin convertir html/body en contenedores de scroll,
+   así window.scrollTo y el scroll suave funcionan bien. */
 html,
 body {
   overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }

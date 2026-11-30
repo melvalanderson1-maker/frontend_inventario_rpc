@@ -1,0 +1,785 @@
+.historial-container {
+  width: 100%;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+/* TABLA */
+.tabla {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: max-content; /* 🔥 clave */
+}
+
+/* FILAS */
+.fila {
+  display: grid;
+
+  grid-template-columns:
+    minmax(120px, 1fr)
+    minmax(100px, 1fr)
+    minmax(140px, 1.2fr)
+    minmax(100px, 0.8fr)
+    minmax(70px, 0.6fr)
+    minmax(120px, 1fr)
+    minmax(120px, 1fr)
+    minmax(90px, 0.8fr)
+    minmax(140px, 1fr)
+    minmax(120px, 1fr)
+    minmax(180px, 1.3fr)
+    minmax(120px, 1fr)
+    minmax(180px, 1.3fr)
+    minmax(150px, 1.2fr);
+
+  min-width: 1500px; /* 🔥 ajustado */
+
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fff;
+  align-items: center;
+}
+
+
+
+.historial-container {
+  width: 100%;
+  padding: 12px;
+  overflow-x: auto; /*  SCROLL REAL */
+}
+
+/* 🔥 CONTENEDOR CON SCROLL REAL */
+.tabla {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: max-content; /*  IMPORTANTE */
+}
+
+/* 🔥 SCROLL BONITO */
+.tabla::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tabla::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.tabla::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* 🔥 FILAS PERFECTAS (NO SE ROMPEN NUNCA) */
+.fila {
+  display: grid;
+
+  grid-template-columns:
+    minmax(70px, 0.5fr)   /* Tipo */
+    minmax(100px, 1fr)
+    minmax(90px, 0.5fr)
+    minmax(100px, 0.8fr)
+    minmax(70px, 0.6fr)
+    minmax(120px, 1fr)
+    minmax(120px, 1fr)
+    minmax(90px, 0.8fr)
+    minmax(140px, 1fr)
+    minmax(120px, 1fr)
+    minmax(180px, 1.3fr) /* 🔥 más espacio fechas */
+    minmax(120px, 1fr)
+    minmax(180px, 1.3fr)
+    minmax(150px, 1.2fr); /* 🔥 estado SIEMPRE visible */
+
+   min-width: 1500px; /* suficiente */
+
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  align-items: center;
+}
+
+.fila:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: white;
+  font-weight: 600;
+}
+
+/* NUMEROS PERFECTOS */
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* TEXTO PEQUEÑO */
+.mini {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+/* DESTACADO */
+.strong {
+  font-weight: bold;
+  color: #111;
+}
+
+/* COLORES POR TIPO */
+.row-entrada {
+  border-left: 5px solid #10b981;
+}
+
+.row-salida {
+  border-left: 5px solid #ef4444;
+}
+
+.row-ajuste {
+  border-left: 5px solid #f59e0b;
+}
+
+/* ESTADOS */
+.estado {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado-PENDIENTE_LOGISTICA {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.estado-VALIDADO_LOGISTICA {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.estado-RECHAZADO_LOGISTICA,
+.estado-RECHAZADO_CONTABILIDAD {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.estado-APROBADO_FINAL {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* VACIO */
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+
+/* TABLA STOCK EMPRESA (7 columnas) */
+.tabla-stock .fila {
+  grid-template-columns:
+    minmax(160px, 1.2fr)
+    minmax(120px, 1fr)
+    minmax(140px, 1fr)
+    minmax(100px, 0.8fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    minmax(180px, 1.2fr);
+
+  min-width: 900px;
+}
+
+/* GRID CORRECTO (ESTADO AL FINAL) */
+.tabla-aprobados-grid .fila {
+  grid-template-columns:
+    minmax(70px, 0.5fr)   /* Tipo */
+    minmax(90px, 1fr)    /* OP */
+    minmax(140px, 1.2fr) /* Fabricante */
+
+    minmax(100px, 0.8fr) /* C/U */
+    minmax(80px, 0.6fr)  /* Cant */
+    minmax(120px, 1fr)   /* Total */
+
+    minmax(120px, 1fr)   /* C Prom */
+    minmax(90px, 0.8fr)  /* Stock */
+    minmax(140px, 1fr)   /* Valorizado */
+
+    minmax(120px, 1fr)   /* Empresa */
+
+    minmax(160px, 1.2fr) /* F Registro */
+
+    minmax(160px, 1.2fr) /* Obs Compras */
+    minmax(160px, 1.2fr) /* Obs Logística */
+    
+
+    minmax(140px, 1fr)   /* Almacén */
+    minmax(140px, 1fr)   /* Evidencia */
+    minmax(160px, 1.2fr)/* F Validación */
+
+    minmax(150px, 1.2fr); /* Estado */
+
+  min-width: 2000px;
+}
+
+/* GRID ESPECIFICO PARA PENDIENTES */
+.tabla-pendientes-grid .fila {
+  grid-template-columns:
+    minmax(70px, 0.5fr)   /* Tipo */
+    minmax(90px, 1fr)    /* OP */
+    minmax(140px, 1.2fr) /* Fabricante */
+
+    minmax(100px, 0.8fr) /* Costo */
+    minmax(80px, 0.6fr)  /* Cantidad */
+
+    minmax(140px, 1fr)   /* Empresa */
+
+    minmax(200px, 1.5fr) /* Obs */
+
+    minmax(160px, 1.2fr) /* Fecha */
+
+    minmax(140px, 1fr);  /* Estado */
+
+  min-width: 1400px;
+}
+
+/* GRID RECHAZADOS */
+.tabla-rechazados-grid .fila {
+  grid-template-columns:
+    minmax(75px, 0.4fr)   /* Tipo */
+    minmax(90px, 0.7fr)    /* OP */
+    minmax(140px, 1.2fr) /* Fabricante */
+
+    minmax(100px, 0.8fr) /* Costo */
+    minmax(80px, 0.6fr)  /* Cantidad */
+
+    minmax(140px, 1fr)   /* Empresa */
+
+    minmax(160px, 1.2fr) /* Fecha */
+    minmax(140px, 1fr)   /* Usuario */
+
+    minmax(140px, 1fr)   /* Estado */
+
+    minmax(110px, 0.7fr) ; /* Motivo */
+
+  min-width: 1600px;
+}
+
+/*  FILA RECHAZADA (visual) */
+.fila-rechazada {
+  background: #fee2e2;
+}
+
+/*  TEXTO ERROR */
+.texto-error {
+  color: #b91c1c;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/*  BOTON WARNING PRO */
+.btn-warning {
+  background: #f59e0b;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-warning:hover {
+  background: #d97706;
+  transform: scale(1.05);
+}
+
+/*  GRID PENDIENTES (MISMO ESTILO PRO) */
+.tabla-pendientes-grid .fila {
+  grid-template-columns:
+    minmax(70px, 0.5fr)   /* Tipo */
+    minmax(90px, 1fr)    /* OP */
+    minmax(120px, 0.4fr) /* Fabricante */
+
+    minmax(100px, 0.8fr) /* Costo */
+    minmax(80px, 0.6fr)  /* Cantidad */
+
+    minmax(140px, 1fr)   /* Empresa */
+
+    minmax(150px, 1fr) /* Obs Compras */
+
+    minmax(100px, 0.6fr) /* Fecha */
+
+    minmax(100px, 0.8fr);  /* Estado */
+
+  min-width: 1400px;
+}
+
+/* ===== MODO GLOBAL: columna Producto (inicio) + Ir (final) ===== */
+.tabla.con-producto .fila {
+  grid-template-columns:
+    minmax(200px, 1.4fr)
+    minmax(70px, 0.5fr) minmax(100px, 1fr) minmax(90px, 0.5fr) minmax(100px, 0.8fr)
+    minmax(70px, 0.6fr) minmax(120px, 1fr) minmax(120px, 1fr) minmax(90px, 0.8fr)
+    minmax(140px, 1fr) minmax(120px, 1fr) minmax(180px, 1.3fr) minmax(120px, 1fr)
+    minmax(180px, 1.3fr) minmax(150px, 1.2fr)
+    minmax(180px, 1.3fr) minmax(150px, 1.2fr);
+  min-width: 1670px;
+}
+
+.tabla.tabla-pendientes-grid.con-producto .fila {
+  grid-template-columns:
+    minmax(200px, 1.4fr)
+    minmax(70px, 0.5fr) minmax(90px, 1fr) minmax(120px, 0.4fr) minmax(100px, 0.8fr)
+    minmax(80px, 0.6fr) minmax(140px, 1fr) minmax(150px, 1fr) minmax(100px, 0.6fr)
+    minmax(100px, 0.8fr)
+    minmax(100px, 0.8fr);
+  min-width: 1420px;
+}
+
+.tabla.tabla-aprobados-grid.con-producto .fila {
+  grid-template-columns:
+    minmax(200px, 1.4fr)
+    minmax(70px, 0.5fr) minmax(90px, 1fr) minmax(140px, 1.2fr) minmax(100px, 0.8fr)
+    minmax(80px, 0.6fr) minmax(120px, 1fr) minmax(120px, 1fr) minmax(90px, 0.8fr)
+    minmax(140px, 1fr) minmax(120px, 1fr) minmax(160px, 1.2fr) minmax(160px, 1.2fr)
+    minmax(160px, 1.2fr) minmax(140px, 1fr) minmax(140px, 1fr) minmax(160px, 1.2fr)
+    minmax(150px, 1.2fr)
+    minmax(150px, 1.2fr);
+  min-width: 1720px; 
+}
+
+.tabla.tabla-rechazados-grid.con-producto .fila {
+  grid-template-columns:
+    minmax(200px, 1.4fr)
+    minmax(75px, 0.4fr) minmax(90px, 0.7fr) minmax(140px, 1.2fr) minmax(100px, 0.8fr)
+    minmax(80px, 0.6fr) minmax(140px, 1fr) minmax(160px, 1.2fr) minmax(140px, 1fr)
+    minmax(140px, 1fr) minmax(110px, 0.7fr)
+    minmax(70px, 0.4fr);
+  min-width: 1800px;
+}
+
+/* ===== MODAL DE TEXTO ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 480px;
+  width: 90%;
+}
+
+.modal-content {
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Barra superior */
+.finalizados-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Scroll horizontal si hay muchas columnas */
+.historial-container:has(.tabla-finalizados) {
+  overflow-x: auto;
+}
+.tabla-finalizados {
+  min-width: max-content;
+  width: 100%;
+}
+
+/* Celdas: hasta 2 líneas, contenido completo, sin crecer la fila */
+.tabla-finalizados .fila:not(.header) {
+  min-height: 48px;
+  align-items: center;
+}
+.tabla-finalizados .fila > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: normal;      /* permite saltar de línea */
+  overflow: visible;        /* se ve todo el contenido */
+  text-overflow: clip;
+  word-break: break-word;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+.tabla-finalizados .fila > div:last-child {
+  border-right: none;
+}
+.tabla-finalizados .fila > div.num {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* Encabezado: siempre en una línea */
+.tabla-finalizados .fila.header > div {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  padding: 10px 14px;
+}
+
+/* Filas: borde inferior + hover */
+.tabla-finalizados .fila:not(.header) {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: filter 0.15s;
+}
+.tabla-finalizados .fila:not(.header):hover {
+  filter: brightness(0.97);
+}
+
+/* Color por tipo (igual que Aprobados) */
+.tabla-finalizados .fila.row-entrada {
+  background: #f0fdf4; 
+  border-left: 5px solid #10b981;
+}
+.tabla-finalizados .fila.row-salida {
+  background: #fef2f2;
+  border-left: 5px solid #ef4444;
+}
+.tabla-finalizados .fila.row-ajuste {
+  background: #fffbeb;
+  border-left: 5px solid #f59e0b;
+}
+
+/* Estado en una línea */
+.tabla-finalizados .estado {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Fecha en 2 líneas */
+.fecha-doble {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.fecha-doble span:last-child {
+  color: #475569;
+  font-size: 12px;
+}
+
+/* Botones de acción */
+.acciones-cell {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  overflow: visible !important;
+}
+
+.btn-detalle,
+.btn-toggle,
+.tabla-finalizados .btn-ir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-detalle {
+  background: #fff;
+  color: #1d4ed8;
+  border: 1px solid #1d4ed8;
+}
+.btn-detalle:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.tabla-finalizados .btn-ir {
+  background: #1d4ed8;
+  color: #fff;
+  border: 1px solid #1d4ed8;
+}
+.tabla-finalizados .btn-ir:hover {
+  background: #1e40af;
+}
+
+/* Producto: código y modelo en 2 líneas, completos */
+.tabla-finalizados .celda-producto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  white-space: nowrap;
+}
+.tabla-finalizados .prod-codigo {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabla-finalizados .prod-modelo {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.btn-toggle {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.btn-toggle:hover {
+  background: #e2e8f0;
+}
+
+/* ===== CAMBIOS DE ALMACÉN (11 columnas) ===== */
+.tabla-finalizados.tabla-cambios .fila {
+  grid-template-columns:
+    minmax(200px, 1.6fr)  /* Producto */
+    minmax(150px, 1.1fr)  /* Emp. Origen */
+    minmax(130px, 1fr)    /* Alm. Origen */
+    minmax(130px, 1fr)    /* Fab. Origen */
+    minmax(150px, 1.1fr)  /* Emp. Destino */
+    minmax(130px, 1fr)    /* Alm. Destino */
+    minmax(130px, 1fr)    /* Fab. Destino */
+    minmax(70px, 0.5fr)   /* Stock */
+    minmax(80px, 0.5fr)   /* Cantidad */
+    minmax(105px, 0.8fr)  /* Fecha */
+    minmax(170px, 1.2fr); /* Estado */
+  min-width: 1560px;
+}
+/* ===== CAMBIOS DE ALMACÉN con columna Acciones (12 columnas) ===== */
+.tabla-finalizados.tabla-cambios.con-acciones .fila {
+  grid-template-columns:
+    minmax(200px, 1.6fr)  /* Producto */
+    minmax(150px, 1.1fr)  /* Emp. Origen */
+    minmax(130px, 1fr)    /* Alm. Origen */
+    minmax(130px, 1fr)    /* Fab. Origen */
+    minmax(150px, 1.1fr)  /* Emp. Destino */
+    minmax(130px, 1fr)    /* Alm. Destino */
+    minmax(130px, 1fr)    /* Fab. Destino */
+    minmax(70px, 0.5fr)   /* Stock */
+    minmax(80px, 0.5fr)   /* Cantidad */
+    minmax(105px, 0.8fr)  /* Fecha */
+    minmax(170px, 1.2fr)  /* Estado */
+    minmax(190px, 1fr);   /* Acciones: Validar + Rechazar */
+  min-width: 1750px;
+}
+
+/* Botones Validar / Rechazar */
+.btn-validar,
+.btn-rechazar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.btn-validar {
+  background: #fff;
+  color: #059669;
+  border: 1px solid #059669;
+}
+.btn-validar:hover:not(:disabled) {
+  background: #059669;
+  color: #fff;
+}
+.btn-rechazar {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
+.btn-rechazar:hover:not(:disabled) {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-validar:disabled,
+.btn-rechazar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== GRID FINALIZADOS (12 columnas, Acciones reducida a 100px) ===== */
+.tabla-finalizados .fila {
+  grid-template-columns:
+    minmax(190px, 1.6fr)  /* Producto */
+    minmax(80px, 0.6fr)   /* Tipo */
+    minmax(90px, 0.7fr)   /* OP */
+    minmax(140px, 1fr)    /* Fabricante */
+    minmax(80px, 0.6fr)   /* Costo */
+    minmax(60px, 0.4fr)   /* Cant */
+    minmax(160px, 1.1fr)  /* Empresa */
+    minmax(105px, 0.8fr)  /* F. Registro */
+    minmax(140px, 1fr)    /* Almacén */
+    minmax(105px, 0.8fr)  /* F. Validación */
+    minmax(150px, 1fr)    /* Estado */
+    minmax(100px, 0.6fr); /* Acciones (solo botón Detalles) */
+  min-width: 1550px;
+}
+
+/* ===== STOCK con columna Acción (8 columnas) ===== */
+.tabla-stock.con-accion .fila {
+  grid-template-columns:
+    minmax(160px, 1.2fr) minmax(120px, 1fr) minmax(140px, 1fr) minmax(100px, 0.8fr)
+    minmax(140px, 1fr) minmax(140px, 1fr) minmax(180px, 1.2fr) minmax(130px, 0.8fr);
+  min-width: 1100px;
+}
+
+/* ===== APROBADOS con columna Acciones (18 columnas) ===== */
+.tabla.tabla-aprobados-grid.con-acciones .fila {
+  grid-template-columns:
+    minmax(70px, 0.5fr) minmax(90px, 1fr) minmax(140px, 1.2fr)
+    minmax(100px, 0.8fr) minmax(80px, 0.6fr) minmax(120px, 1fr)
+    minmax(120px, 1fr) minmax(90px, 0.8fr) minmax(140px, 1fr)
+    minmax(120px, 1fr) minmax(160px, 1.2fr)
+    minmax(160px, 1.2fr) minmax(160px, 1.2fr)
+    minmax(140px, 1fr) minmax(140px, 1fr) minmax(160px, 1.2fr)
+    minmax(150px, 1.2fr)
+    minmax(220px, 1fr);   /* Acciones: Detalles + Validar + Rechazar */
+  min-width: 2230px;
+}
+
+/* =========================================================
+   RESPONSIVE: ≤1024px → cada fila se vuelve una tarjeta
+   (afecta a TODAS las tablas que usan .tabla / .fila)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .historial-container {
+    padding: 8px;
+    overflow-x: hidden;
+  }
+
+  .tabla,
+  .tabla-finalizados {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  /* el encabezado no se usa: cada celda trae su etiqueta (data-label) */
+  .tabla .fila.header {
+    display: none !important;
+  }
+
+  /* tarjeta en 2 columnas (tablet) */
+  .tabla .fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    min-width: 0 !important;
+    gap: 2px 18px;
+    padding: 12px;
+  }
+  .tabla .fila:hover {
+    transform: none;
+  }
+
+  /* celda = etiqueta a la izquierda, valor a la derecha */
+  .tabla .fila > div {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 8px;
+    min-width: 0;
+    padding: 6px 0 !important;
+    font-size: 13px;
+    text-align: right;
+    white-space: normal !important;
+    word-break: break-word;
+    border-right: none !important;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+  }
+  .tabla .fila > div::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .tabla .fila > div:empty {
+    display: none !important;
+  }
+
+  /* celdas que necesitan todo el ancho de la tarjeta */
+  .tabla .fila > div[data-label="Producto"],
+  .tabla .fila > div[data-label="Evidencia"],
+  .tabla .fila > div[data-label="Acciones"],
+  .tabla .fila > div[data-label="Acción"],
+  .tabla .fila > div[data-label^="Obs"] {
+    grid-column: 1 / -1;
+  }
+
+  /* producto: código y modelo en la misma línea */
+  .tabla-finalizados .celda-producto {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+  }
+
+  /* botones y barra superior */
+  .acciones-cell,
+  .acciones-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .tabla .fila button,
+  .tabla .fila .btn-ir {
+    min-height: 36px;
+  }
+  .finalizados-toolbar,
+  .historial-container > div[style*="space-between"] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* ===== CELULAR (≤640px): 1 sola columna ===== */
+@media (max-width: 640px) {
+  .tabla .fila {
+    grid-template-columns: 1fr !important;
+  }
+  .finalizados-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-toggle {
+    width: 100%;
+  }
+}
+
+

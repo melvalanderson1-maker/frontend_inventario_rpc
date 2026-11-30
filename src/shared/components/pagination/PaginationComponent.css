@@ -1,0 +1,370 @@
+/* ============================================
+   PAGINACIÓN - GRUPO RPC
+   Misma paleta del Sidebar / tarjeta "Productos".
+   Reemplaza TODO el CSS anterior de PaginationComponent.
+
+   Lógica de color (para que azul y amarillo convivan):
+   - Azul = protagonista: números (celeste + azul), página activa (azul sólido).
+   - Amarillo = solo acento suave: crema en las flechas y un aro
+     tenue alrededor de la página activa. Nunca amarillo fuerte.
+   ============================================ */
+
+.pagination {
+  --pg-blue: var(--rpc-blue, #0f5fb8);
+  --pg-blue-dark: var(--rpc-blue-dark, #0c4c94);
+  --pg-navy: var(--rpc-navy, #11376b);
+  --pg-gold: var(--rpc-gold, #f2b81f);
+  --pg-cream: var(--rpc-cream, #fdf3d4);
+  --pg-cream-strong: #fae7ab;
+  --pg-tile: var(--rpc-tile, #e8f0fa);
+  --pg-tile-hover: #d6e5f7;
+  --pg-bg: var(--rpc-bg, #f4f7fb);
+  --pg-border: var(--rpc-border, #dbe3ee);
+  --pg-text: var(--rpc-text, #4a5c75);
+  --pg-muted: var(--rpc-muted, #7a889c);
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 16px 0;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid var(--pg-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(17, 55, 107, 0.07);
+  font-family: inherit;
+}
+
+.pagination *,
+.pagination *::before,
+.pagination *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Pegada arriba / abajo ---------- */
+.pagination.pagination-sticky.pagination-top {
+  position: sticky;
+  top: 0;
+  z-index: 98;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(17, 55, 107, 0.1);
+}
+
+.pagination.pagination-sticky.pagination-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 98;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -10px 24px rgba(17, 55, 107, 0.1);
+}
+
+/* ============================================
+   UNA SOLA LÍNEA
+   Izquierda: info · Centro: números · Derecha: items por página
+   ============================================ */
+.pagination .pagination-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ============================================
+   INFORMACIÓN DE RESULTADOS
+   ============================================ */
+.pagination .pagination-info {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.pagination .pagination-info .info-text,
+.pagination .pagination-info .info-page {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pg-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pagination .pagination-info .info-text strong,
+.pagination .pagination-info .info-page strong {
+  font-weight: 800;
+  color: var(--pg-navy);
+}
+
+.pagination .pagination-info .info-divider {
+  display: none;
+}
+
+/* Chip "Página X de Y": mismo celeste que los números */
+.pagination .pagination-info .info-page {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pg-tile);
+  color: var(--pg-blue);
+}
+
+.pagination .pagination-info .info-text.no-results {
+  color: var(--pg-muted);
+  font-style: italic;
+}
+
+/* ============================================
+   CONTROLES (flechas + números 1…16 en una fila)
+   ============================================ */
+.pagination .pagination-controls {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Botón numérico: fondo celeste + número azul (como el icono de Productos) */
+.pagination .pagination-btn {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 26px;
+  max-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pg-tile);
+  color: var(--pg-blue);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagination .pagination-btn:not(:disabled):hover {
+  background: var(--pg-tile-hover);
+  color: var(--pg-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 95, 184, 0.16);
+}
+
+/* Página actual: azul sólido, aro crema suave (acento dorado discreto) */
+.pagination .pagination-btn.active,
+.pagination .pagination-btn.active:hover {
+  background: var(--pg-blue);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px var(--pg-cream), 0 4px 10px rgba(15, 95, 184, 0.25);
+  transform: none;
+  z-index: 1;
+}
+
+/* Flechas: círculo crema con flecha azul marino, como la tarjeta Productos */
+.pagination .pagination-btn.pagination-arrow {
+  flex: 0 0 36px;
+  width: 36px;
+  max-width: 36px;
+  border-radius: 50%;
+  background: var(--pg-cream);
+  color: var(--pg-navy);
+}
+
+.pagination .pagination-btn.pagination-arrow:not(:disabled):hover {
+  background: var(--pg-tile);
+  color: var(--pg-navy);
+  box-shadow: 0 4px 10px rgba(242, 184, 31, 0.28);
+}
+
+.pagination .pagination-arrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pagination .pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--pg-bg);
+  color: var(--pg-muted);
+  box-shadow: none;
+  transform: none;
+}
+
+.pagination .pagination-ellipsis {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 36px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pg-muted);
+  user-select: none;
+}
+
+.pagination .pagination-first-placeholder,
+.pagination .pagination-last-placeholder {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+}
+
+/* ============================================
+   ITEMS POR PÁGINA
+   ============================================ */
+.pagination .pagination-per-page {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pagination .per-page-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pg-navy);
+}
+
+.pagination .per-page-text {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  font-size: 0.86rem;
+  color: var(--pg-muted);
+}
+
+/* width/margin/padding explícitos por si hay CSS global para <select> */
+.pagination .items-per-page-select {
+  width: auto;
+  min-width: 68px;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pg-tile);
+  color: var(--pg-blue);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagination .items-per-page-select:hover {
+  background: var(--pg-tile-hover);
+}
+
+.pagination .items-per-page-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.2);
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+.pagination .pagination-btn:focus-visible {
+  outline: 3px solid rgba(15, 95, 184, 0.4);
+  outline-offset: 2px;
+}
+
+.pagination .pagination-btn:disabled:focus-visible {
+  outline: none;
+}
+
+/* ============================================
+   RESPONSIVE
+   Con menú lateral abierto el ancho útil baja: primero se
+   oculta el chip "Página X de Y" para que todo siga en una línea.
+   ============================================ */
+@media (max-width: 1280px) {
+  .pagination .pagination-info .info-page {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pagination .per-page-text {
+    display: none;
+  }
+}
+
+/* Celular: solo la página actual entre las flechas, en dos filas */
+@media (max-width: 768px) {
+  .pagination {
+    padding: 10px 12px;
+    margin: 12px 0;
+  }
+
+  .pagination .pagination-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pagination .pagination-info {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pagination .pagination-controls {
+    order: 1;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .pagination .pagination-per-page {
+    order: 3;
+  }
+
+  .pagination .pagination-controls .pagination-btn:not(.active):not(.pagination-arrow) {
+    display: none;
+  }
+
+  .pagination .pagination-ellipsis {
+    display: none;
+  }
+
+  .pagination .pagination-info .info-page {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination .pagination-info .info-divider,
+  .pagination .pagination-info .info-page,
+  .pagination .pagination-per-page {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination .pagination-btn,
+  .pagination .items-per-page-select {
+    transition-duration: 0.01ms;
+  }
+}

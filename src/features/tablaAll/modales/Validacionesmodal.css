@@ -1,0 +1,1412 @@
+
+/* ==========================================================
+   MODAL MOVIMIENTO - VALIDACIÓN LOGÍSTICA
+   Interfaz profesional | Responsive | Estilos aislados
+========================================================== */
+
+/* VARIABLES */
+.mov-modal-backdrop {
+  --mov-primary: #244d73;
+  --mov-primary-dark: #193b5d;
+  --mov-text: #26384b;
+  --mov-muted: #718096;
+  --mov-border: #dce4ed;
+  --mov-bg: #f6f8fb;
+  --mov-danger: #c83f45;
+  --mov-radius: 10px;
+}
+
+/* RESET INTERNO */
+.mov-modal-backdrop,
+.mov-modal-backdrop *,
+.mov-modal-backdrop *::before,
+.mov-modal-backdrop *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   FONDO
+========================================================== */
+
+.mov-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  background: rgba(18, 32, 49, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ==========================================================
+   MODAL PRINCIPAL
+========================================================== */
+
+.mov-modal {
+  position: relative;
+  width: min(100%, 860px);
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e9f0;
+  border-radius: 14px;
+  box-shadow: 0 18px 55px rgba(15, 35, 55, 0.22);
+  font-family: inherit;
+}
+
+.mov-modal.large {
+  width: min(100%, 900px);
+}
+
+/* ==========================================================
+   ENCABEZADO
+========================================================== */
+
+.mov-modal > h2 {
+  flex-shrink: 0;
+  position: relative;
+  margin: 0;
+  padding: 20px 26px;
+  color: #fff;
+  background: var(--mov-primary);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.mov-modal > h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 26px;
+  width: 42px;
+  height: 3px;
+  border-radius: 5px;
+  background: #a9c9e5;
+}
+
+/* ==========================================================
+   CUERPO
+========================================================== */
+
+.mov-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 26px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.mov-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mov-modal-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* ==========================================================
+   INFORMACIÓN DEL PRODUCTO
+========================================================== */
+
+.mov-product-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  margin: 0 0 22px;
+  background: #f6f9fc;
+  border: 1px solid #e4eaf1;
+  border-radius: 11px;
+}
+
+.mov-product-card > img {
+  display: block;
+  flex: 0 0 105px;
+  width: 105px;
+  height: 105px;
+  max-width: 105px;
+  object-fit: contain;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #e5ebf1;
+  border-radius: 9px;
+}
+
+.mov-product-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.mov-product-card h3 {
+  margin: 0 0 8px;
+  color: #243f5b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.mov-product-card p {
+  margin: 4px 0;
+  color: #65758a;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.mov-product-card p strong {
+  color: #344b63;
+  font-weight: 650;
+}
+
+/* ==========================================================
+   OBSERVACIONES DE COMPRAS
+========================================================== */
+
+.mov-info-box.compras {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 22px;
+  color: #765b27;
+  background: #fff9ed;
+  border: 1px solid #f0dfbd;
+  border-left: 4px solid #d6a34a;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mov-info-box.compras strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #79591d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   FORMULARIO - GRID
+========================================================== */
+
+.mov-info-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 22px;
+  row-gap: 18px;
+}
+
+/* Contenedores directos */
+.mov-info-grid > div {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Campos que ocupan todo el ancho */
+.mov-info-grid > .full {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================
+   ETIQUETAS
+========================================================== */
+
+.mov-info-grid label {
+  display: block;
+  width: 100%;
+  margin: 0 0 7px;
+  color: #34485d;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* ==========================================================
+   CAMPOS DE ENTRADA
+========================================================== */
+
+.mov-info-grid input:not([type="file"]),
+.mov-info-grid select,
+.mov-info-grid textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  color: #33475b;
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mov-info-grid input:not([type="file"]),
+.mov-info-grid select {
+  height: 42px;
+}
+
+.mov-info-grid textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.mov-info-grid input::placeholder,
+.mov-info-grid textarea::placeholder {
+  color: #a0acba;
+  opacity: 1;
+}
+
+.mov-info-grid input:focus,
+.mov-info-grid select:focus,
+.mov-info-grid textarea:focus {
+  border-color: #5482ac;
+  box-shadow: 0 0 0 3px rgba(49, 103, 153, 0.10);
+}
+
+.mov-info-grid input:disabled {
+  color: #65758a;
+  background: #f1f4f7;
+  border-color: #e1e7ee;
+  cursor: not-allowed;
+}
+
+.mov-info-grid select {
+  cursor: pointer;
+}
+
+/* ==========================================================
+   SELECTOR COMPARTIDO - SELECTOR O INPUT
+========================================================== */
+
+/* Estructura del componente compartido */
+.mov-info-grid > div:has(select),
+.mov-info-grid > div:has(input) {
+  min-width: 0;
+}
+
+/* Selectores internos */
+.mov-info-grid > div select,
+.mov-info-grid > div input {
+  width: 100%;
+}
+
+/* Si el componente tiene contenedores internos */
+.mov-info-grid > div > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================
+   CARGA DE EVIDENCIAS
+========================================================== */
+
+.mov-info-grid input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 7px;
+  color: #65758a;
+  background: #f8fafc;
+  border: 1px dashed #b9c9d9;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mov-info-grid input[type="file"]:hover {
+  background: #f1f6fb;
+  border-color: #6689ad;
+}
+
+.mov-info-grid input[type="file"]::file-selector-button {
+  padding: 7px 12px;
+  margin-right: 10px;
+  color: #fff;
+  background: #315d85;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mov-info-grid input[type="file"]::file-selector-button:hover {
+  background: #193e62;
+}
+
+/* ==========================================================
+   PREVISUALIZACIÓN DE IMÁGENES
+========================================================== */
+
+.preview-evidencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f7f9fc;
+  border: 1px solid #e4eaf1;
+  border-radius: 9px;
+}
+
+.preview-evidencia br {
+  display: none;
+}
+
+.preview-evidencia img {
+  display: block;
+  flex: 0 0 auto;
+  width: 100px;
+  height: 85px;
+  max-width: 100px !important;
+  margin: 0 !important;
+  padding: 3px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-radius: 7px;
+}
+
+.preview-evidencia button {
+  padding: 8px 12px;
+  color: #bd4145;
+  background: #fff1f1;
+  border: 1px solid #f0d1d1;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.preview-evidencia button:hover {
+  color: #fff;
+  background: #c7464a;
+  border-color: #c7464a;
+}
+
+/* ==========================================================
+   MENSAJE DE ERROR
+========================================================== */
+
+.mov-error {
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 20px;
+  color: #b5363d;
+  background: #fff3f3;
+  border: 1px solid #f1d0d1;
+  border-left: 4px solid #cf4a50;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   PIE Y ACCIONES
+========================================================== */
+
+.mov-modal-actions {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  padding: 16px 26px;
+  background: #f8fafc;
+  border-top: 1px solid #e8edf3;
+}
+
+.mov-modal-actions button {
+  min-width: 115px;
+  min-height: 39px;
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+/* Cancelar */
+.mov-modal-actions button:first-child {
+  color: #526477;
+  background: #fff;
+  border: 1px solid #d7e0e9;
+}
+
+.mov-modal-actions button:first-child:hover {
+  color: #263c52;
+  background: #edf2f7;
+  border-color: #c1cfdd;
+}
+
+/* Confirmar */
+.mov-modal-actions button:last-child {
+  color: #fff;
+  background: var(--mov-primary);
+  border: 1px solid var(--mov-primary);
+  box-shadow: 0 2px 5px rgba(36, 77, 115, 0.13);
+}
+
+.mov-modal-actions button:last-child:hover:not(:disabled) {
+  background: var(--mov-primary-dark);
+  border-color: var(--mov-primary-dark);
+  box-shadow: 0 4px 10px rgba(36, 77, 115, 0.2);
+  transform: translateY(-1px);
+}
+
+.mov-modal-actions button:disabled {
+  color: #9ba8b6;
+  background: #e8edf2;
+  border-color: #e1e6ec;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================
+   TABLETS
+========================================================== */
+
+@media (max-width: 768px) {
+  .mov-modal-backdrop {
+    padding: 16px;
+  }
+
+  .mov-modal,
+  .mov-modal.large {
+    max-height: calc(100vh - 32px);
+  }
+
+  .mov-modal > h2 {
+    padding: 18px 21px;
+    font-size: 18px;
+  }
+
+  .mov-modal > h2::after {
+    left: 21px;
+  }
+
+  .mov-modal-body {
+    padding: 20px;
+  }
+
+  .mov-product-card {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .mov-product-card > img {
+    flex-basis: 90px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .mov-info-grid {
+    column-gap: 16px;
+    row-gap: 16px;
+  }
+
+  .mov-modal-actions {
+    padding: 14px 20px;
+  }
+}
+
+/* ==========================================================
+   MÓVILES
+========================================================== */
+
+@media (max-width: 560px) {
+  .mov-modal-backdrop {
+    padding: 9px;
+  }
+
+  .mov-modal,
+  .mov-modal.large {
+    width: 100%;
+    max-height: calc(100dvh - 18px);
+    border-radius: 11px;
+  }
+
+  .mov-modal > h2 {
+    padding: 16px 17px;
+    font-size: 16px;
+  }
+
+  .mov-modal > h2::after {
+    left: 17px;
+  }
+
+  .mov-modal-body {
+    padding: 15px;
+  }
+
+  .mov-product-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 17px;
+  }
+
+  .mov-product-card > img {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .mov-product-card h3 {
+    font-size: 14px;
+  }
+
+  .mov-product-card p {
+    font-size: 11.5px;
+  }
+
+  .mov-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .mov-info-grid > .full {
+    grid-column: auto;
+  }
+
+  .mov-info-grid label {
+    font-size: 12px;
+  }
+
+  .mov-info-grid input:not([type="file"]),
+  .mov-info-grid select {
+    height: 41px;
+  }
+
+  .mov-info-grid textarea {
+    min-height: 85px;
+  }
+
+  .preview-evidencia img {
+    width: 80px;
+    height: 75px;
+  }
+
+  .mov-modal-actions {
+    gap: 9px;
+    padding: 12px 15px;
+  }
+
+  .mov-modal-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 7px;
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================================
+   PANTALLAS PEQUEÑAS
+========================================================== */
+
+@media (max-width: 360px) {
+  .mov-product-card {
+    flex-direction: column;
+  }
+
+  .mov-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .mov-modal-actions button {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* ==========================================================
+   ALTURA REDUCIDA
+========================================================== */
+
+@media (max-height: 650px) and (min-width: 561px) {
+  .mov-modal-backdrop {
+    align-items: flex-start;
+  }
+
+  .mov-modal {
+    margin: auto;
+    max-height: calc(100vh - 32px);
+  }
+
+  .mov-modal-body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .mov-product-card {
+    margin-bottom: 15px;
+    padding: 12px;
+  }
+
+  .mov-product-card > img {
+    width: 80px;
+    height: 80px;
+    flex-basis: 80px;
+  }
+}
+
+/* ==========================================================
+   ACCESIBILIDAD
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mov-modal-backdrop *,
+  .mov-modal-backdrop *::before,
+  .mov-modal-backdrop *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ==========================================================
+   TEMA PASTEL - paleta azul / dorado
+========================================================== */
+
+.mov-modal-backdrop {
+  --mov-primary: #0f5fb8;
+  --mov-primary-dark: #0c4c94;
+  background: rgba(17, 55, 107, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.mov-modal {
+  border: 1px solid #dbe3ee;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(17, 55, 107, 0.18);
+}
+
+/* Encabezado pastel con texto azul marino */
+.mov-modal > h2 {
+  color: #11376b;
+  background: linear-gradient(135deg, #eaf2fc 0%, #d9e8f8 100%);
+  border-bottom: 1px solid #dbe3ee;
+}
+
+.mov-modal > h2::after {
+  background: #f2b81f;
+}
+
+/* Tarjeta del producto */
+.mov-product-card {
+  background: #f4f7fb;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+}
+
+.mov-product-card > img {
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+}
+
+.mov-product-card h3 {
+  color: #11376b;
+}
+
+.mov-product-card p {
+  color: #4a5c75;
+}
+
+.mov-product-card p strong {
+  color: #11376b;
+}
+
+/* Observaciones de compras: crema/dorado pastel */
+.mov-info-box.compras {
+  color: #7a5a0a;
+  background: #fef7df;
+  border: 1px solid #f6e4a8;
+  border-left: 4px solid #f2b81f;
+  border-radius: 10px;
+}
+
+.mov-info-box.compras strong {
+  color: #6b4d06;
+}
+
+/* Etiquetas y campos */
+.mov-info-grid label {
+  color: #11376b;
+}
+
+.mov-info-grid input:not([type="file"]),
+.mov-info-grid select,
+.mov-info-grid textarea {
+  color: #11376b;
+  background: #fbfcfe;
+  border: 1px solid #c3d1e3;
+  border-radius: 10px;
+}
+
+.mov-info-grid input::placeholder,
+.mov-info-grid textarea::placeholder {
+  color: #9aa8bb;
+}
+
+.mov-info-grid input:focus,
+.mov-info-grid select:focus,
+.mov-info-grid textarea:focus {
+  background: #fff;
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.18);
+}
+
+.mov-info-grid input:disabled {
+  color: #7a889c;
+  background: #eef3f9;
+  border-color: #dbe3ee;
+}
+
+/* Carga de evidencias */
+.mov-info-grid input[type="file"] {
+  color: #4a5c75;
+  background: #f4f7fb;
+  border: 1.5px dashed #b4c7de;
+  border-radius: 10px;
+}
+
+.mov-info-grid input[type="file"]:hover {
+  background: #e8f0fa;
+  border-color: #0f5fb8;
+}
+
+.mov-info-grid input[type="file"]::file-selector-button {
+  background: #0f5fb8;
+  border-radius: 8px;
+}
+
+.mov-info-grid input[type="file"]::file-selector-button:hover {
+  background: #0c4c94;
+}
+
+/* Previsualización */
+.preview-evidencia {
+  background: #f4f7fb;
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+}
+
+.preview-evidencia img {
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+}
+
+/* Error: rosa pastel suave */
+.mov-error {
+  color: #a32a30;
+  background: #fdecec;
+  border: 1px solid #f5cfd0;
+  border-left: 4px solid #e0575d;
+  border-radius: 10px;
+}
+
+/* Pie y botones */
+.mov-modal-actions {
+  background: #f4f7fb;
+  border-top: 1px solid #dbe3ee;
+}
+
+.mov-modal-actions button {
+  border-radius: 10px;
+}
+
+.mov-modal-actions button:first-child {
+  color: #11376b;
+  background: #fff;
+  border: 1px solid #c3d1e3;
+}
+
+.mov-modal-actions button:first-child:hover {
+  background: #e8f0fa;
+  border-color: #0f5fb8;
+  color: #0c4c94;
+}
+
+.mov-modal-actions button:last-child {
+  color: #fff;
+  background: #0f5fb8;
+  border: 1px solid #0f5fb8;
+  box-shadow: 0 3px 8px rgba(15, 95, 184, 0.22);
+}
+
+.mov-modal-actions button:last-child:hover:not(:disabled) {
+  background: #0c4c94;
+  border-color: #0c4c94;
+  box-shadow: 0 5px 12px rgba(15, 95, 184, 0.28);
+}
+
+.mov-modal-actions button:disabled {
+  color: #9aa8bb;
+  background: #e8eef6;
+  border-color: #dbe3ee;
+}
+
+/* ==========================================================
+   MODAL RECHAZAR MOVIMIENTO - desplegable y campos
+========================================================== */
+
+.mov-rechazo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mov-rechazo label {
+  display: block;
+  margin: 0 0 7px;
+  color: #11376b;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+/* Desplegable de motivo */
+.mov-rechazo select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 42px 0 14px;
+  color: #11376b;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  background-color: #fbfcfe;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230f5fb8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  border: 1px solid #c3d1e3;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.mov-rechazo select:hover {
+  background-color: #f1f6fc;
+  border-color: #9fb8d6;
+}
+
+.mov-rechazo select:focus {
+  background-color: #fff;
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.18);
+}
+
+/* Texto gris mientras está "Seleccione motivo" */
+.mov-rechazo select:has(option[value=""]:checked) {
+  color: #7a889c;
+  font-weight: 400;
+}
+
+.mov-rechazo select option {
+  color: #11376b;
+  background: #fff;
+  padding: 10px 14px;
+}
+
+.mov-rechazo select option[value=""] {
+  color: #7a889c;
+}
+
+/* Observaciones */
+.mov-rechazo textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 11px 14px;
+  color: #11376b;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: #fbfcfe;
+  border: 1px solid #c3d1e3;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mov-rechazo textarea:focus {
+  background: #fff;
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.18);
+}
+
+/* Botón "Rechazar movimiento": rojo pastel en vez de azul */
+.mov-modal-actions button.btn-danger:last-child:not(:disabled) {
+  color: #a32a30;
+  background: #fdecec;
+  border: 1px solid #f0b8bb;
+  box-shadow: none;
+}
+
+.mov-modal-actions button.btn-danger:last-child:hover:not(:disabled) {
+  color: #fff;
+  background: #d9565c;
+  border-color: #d9565c;
+  box-shadow: 0 4px 10px rgba(217, 86, 92, 0.25);
+}
+/* ==========================================================
+   VALIDACIÓN LOGÍSTICA - verde dominante + inputs flotantes
+========================================================== */
+
+.mov-modal.verde {
+  --v-main: #15803d;
+  --v-main-dark: #116a32;
+  --v-ink: #14532d;
+  --v-label: #166534;
+  --v-muted: #6b8a77;
+  --v-panel: #ffffff;
+  --v-card: #ffffff;
+  --v-border: #cfe6d7;
+  --v-ring: rgba(21, 128, 61, 0.16);
+
+  border: 1px solid var(--v-border);
+  border-top: 4px solid var(--v-main);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(20, 83, 45, 0.2);
+}
+
+/* Encabezado */
+.mov-modal.verde > h2 {
+  color: var(--v-ink);
+  background: #fff;
+  border-bottom: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.mov-modal.verde > h2::after { display: none; }
+
+/* Cuerpo */
+.mov-modal.verde .mov-modal-body {
+  padding: 18px 22px;
+  background: var(--v-card);
+}
+
+/* Layout: Producto | Datos */
+.mov-modal.verde .vl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Cajas */
+.mov-modal.verde .vl-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--v-border);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.mov-modal.verde .vl-box--prod { background: var(--v-panel); }
+
+.mov-modal.verde .vl-box-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v-main);
+}
+
+/* Producto */
+.mov-modal.verde .vl-box--prod .mov-product-card {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.mov-modal.verde .vl-box--prod .mov-product-card > img {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  height: 170px;
+  background: #fff;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+}
+.mov-modal.verde .mov-product-card h3 {
+  margin: 0 0 3px;
+  color: var(--v-ink);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.mov-modal.verde .mov-product-card p {
+  margin: 3px 0;
+  color: var(--v-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.mov-modal.verde .mov-product-card p strong {
+  color: var(--v-ink);
+  font-weight: 700;
+}
+
+/* ÚNICO lugar con amarillo: Observaciones de compras */
+.mov-modal.verde .vl-box--prod .mov-info-box.compras {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  color: #8a6200;
+  background: #fff6d6;
+  border: 0;
+  border-left: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.mov-modal.verde .vl-box--prod .mov-info-box.compras strong {
+  margin-bottom: 3px;
+  color: #6b4d06;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ================= CAMPOS FLOTANTES ================= */
+.mov-modal.verde .vl-box .mov-info-grid {
+  column-gap: 14px;
+  row-gap: 16px;
+  padding-top: 6px;
+}
+
+/* cada celda es la referencia de su etiqueta */
+.mov-modal.verde .mov-info-grid > *,
+.mov-modal.verde .vl-file {
+  position: relative;
+}
+
+/* etiqueta sobre el borde del campo */
+.mov-modal.verde .mov-info-grid label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  z-index: 2;
+  width: auto;
+  margin: 0;
+  padding: 0 6px;
+  color: var(--v-label);
+  background: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.mov-modal.verde .mov-info-grid input:not([type="file"]),
+.mov-modal.verde .mov-info-grid select,
+.mov-modal.verde .mov-info-grid textarea {
+  color: var(--v-ink);
+  background: #fff;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.mov-modal.verde .mov-info-grid input:not([type="file"]),
+.mov-modal.verde .mov-info-grid select {
+  height: 44px;
+  padding: 0 14px;
+}
+.mov-modal.verde .mov-info-grid textarea {
+  min-height: 84px;
+  padding: 12px 14px;
+}
+.mov-modal.verde .mov-info-grid input:focus,
+.mov-modal.verde .mov-info-grid select:focus,
+.mov-modal.verde .mov-info-grid textarea:focus {
+  background: #fff;
+  border-color: var(--v-main);
+  box-shadow: 0 0 0 3px var(--v-ring);
+}
+.mov-modal.verde .mov-info-grid input:disabled {
+  color: var(--v-muted);
+  background: #f1f7f3;
+  border-color: var(--v-border);
+}
+
+/* Carga de evidencias */
+.mov-modal.verde .mov-info-grid input[type="file"] {
+  min-height: 48px;
+  padding: 10px 8px 8px;
+  color: var(--v-muted);
+  background: #fff;
+  border: 1.5px dashed #a8d3b7;
+  border-radius: 12px;
+}
+.mov-modal.verde .mov-info-grid input[type="file"]:hover {
+  background: var(--v-panel);
+  border-color: var(--v-main);
+}
+.mov-modal.verde .mov-info-grid input[type="file"]::file-selector-button {
+  background: var(--v-main);
+  border-radius: 8px;
+}
+.mov-modal.verde .mov-info-grid input[type="file"]::file-selector-button:hover {
+  background: var(--v-main-dark);
+}
+
+/* Previsualización */
+.mov-modal.verde .preview-evidencia {
+  margin-bottom: 14px;
+  background: var(--v-panel);
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+}
+.mov-modal.verde .preview-evidencia img { border-color: var(--v-border); }
+
+/* ================= AVISO DE ERROR (siempre visible) ================= */
+.mov-modal.verde > .mov-error {
+  flex-shrink: 0;
+  width: auto;
+  margin: 0 22px 12px;
+  padding: 11px 14px;
+  color: #a32a30;
+  background: #fdecec;
+  border: 1px solid #f5cfd0;
+  border-left: 5px solid #e0575d;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.mov-modal.verde > .mov-error::before { content: "⚠ "; }
+
+/* ================= PIE Y BOTONES ================= */
+.mov-modal.verde .mov-modal-actions {
+  gap: 12px;
+  padding: 14px 22px;
+  background: #fff;
+  border-top: 1px solid var(--v-border);
+}
+.mov-modal.verde .mov-modal-actions button {
+  min-height: 0;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.mov-modal.verde .mov-modal-actions button:first-child {
+  color: var(--v-ink);
+  background: #fff;
+  border: 1px solid var(--v-border);
+}
+.mov-modal.verde .mov-modal-actions button:first-child:hover {
+  color: var(--v-ink);
+  background: var(--v-panel);
+  border-color: var(--v-main);
+}
+.mov-modal.verde .mov-modal-actions button:last-child {
+  color: #fff;
+  background: var(--v-main);
+  border: 1px solid var(--v-main);
+  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.22);
+}
+.mov-modal.verde .mov-modal-actions button:last-child:hover:not(:disabled) {
+  background: var(--v-main-dark);
+  border-color: var(--v-main-dark);
+  box-shadow: 0 5px 12px rgba(21, 128, 61, 0.28);
+  transform: none;
+}
+.mov-modal.verde .mov-modal-actions button:disabled {
+  color: #8fa89a;
+  background: #e6efe9;
+  border-color: var(--v-border);
+  box-shadow: none;
+}
+
+/* Tablet y celular: todo apilado */
+@media (max-width: 760px) {
+  .mov-modal.verde .vl-layout { grid-template-columns: minmax(0, 1fr); }
+  .mov-modal.verde .vl-box--prod .mov-product-card > img { height: 140px; }
+  .mov-modal.verde > .mov-error { margin: 0 15px 10px; }
+}
+/* ==========================================================
+   RECHAZAR MOVIMIENTO - estilo "¿Rechazar este cambio?"
+   (solo con .mov-modal.rechazo)
+========================================================== */
+
+.mov-modal.rechazo {
+  --r-main: #c83f45;
+  --r-main-dark: #a8323a;
+  --r-ink: #1f3b6b;
+  --r-label: #4b5d78;
+  --r-accent: #2f6fb3;
+  --r-border: #d8e1ee;
+  --r-field-border: #cfdaea;
+
+  width: min(100%, 520px);
+  border: 2px solid var(--r-main) !important;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 3px 0 var(--r-main),
+    0 12px 35px rgba(120, 20, 20, 0.2) !important;
+}
+
+/* Título con icono X */
+.mov-modal.rechazo .mov-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 26px 26px 6px;
+  margin: 0;
+}
+.mov-modal.rechazo .mov-modal-title h3 {
+  margin: 0;
+  color: var(--r-ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+.mov-modal.rechazo .mov-modal-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fdecec;
+  color: var(--r-main);
+}
+
+/* Cuerpo */
+.mov-modal.rechazo .mov-modal-body {
+  padding: 10px 26px 20px;
+  background: #fff;
+}
+.mov-modal.rechazo .mov-rechazo {
+  gap: 16px;
+}
+
+/* Pastilla roja */
+.mov-modal.rechazo .rz-aviso {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 16px;
+  color: #b5252c;
+  background: #fdecec;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Etiquetas */
+.mov-modal.rechazo .mov-rechazo label {
+  color: var(--r-label);
+  font-weight: 600;
+}
+
+/* Desplegable y observaciones */
+.mov-modal.rechazo .mov-rechazo select,
+.mov-modal.rechazo .mov-rechazo textarea {
+  border: 1px solid var(--r-field-border);
+  border-radius: 10px;
+  background-color: #fff;
+}
+.mov-modal.rechazo .mov-rechazo select {
+  height: 46px;
+}
+.mov-modal.rechazo .mov-rechazo select:focus,
+.mov-modal.rechazo .mov-rechazo textarea:focus {
+  border-color: var(--r-accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 179, 0.18);
+}
+
+/* Pie y botones */
+.mov-modal.rechazo .mov-modal-actions {
+  padding: 6px 26px 22px;
+  background: #fff;
+  border-top: 0;
+}
+
+.mov-modal.rechazo .mov-modal-actions button {
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* Cancelar: celeste suave */
+.mov-modal.rechazo .mov-modal-actions button:first-child {
+  color: #1f5fb0;
+  background: #e8f0fa;
+  border: 1px solid #c9d8ec;
+}
+.mov-modal.rechazo .mov-modal-actions button:first-child:hover {
+  color: #174a8c;
+  background: #d9e6f5;
+  border-color: #b6cbe5;
+}
+
+/* Rechazar: rojo sólido con texto blanco */
+.mov-modal.rechazo .mov-modal-actions button.btn-danger:last-child {
+  color: #fff;
+  background: var(--r-main);
+  border: 1px solid var(--r-main);
+  box-shadow: 0 3px 8px rgba(200, 63, 69, 0.25);
+}
+.mov-modal.rechazo .mov-modal-actions button.btn-danger:last-child:hover:not(:disabled) {
+  color: #fff;
+  background: var(--r-main-dark);
+  border-color: var(--r-main-dark);
+  box-shadow: 0 5px 12px rgba(200, 63, 69, 0.3);
+}
+
+/* Rechazar deshabilitado: rojo apagado como en la imagen */
+.mov-modal.rechazo .mov-modal-actions button.btn-danger:disabled {
+  color: #fff;
+  background: #de9a9d;
+  border-color: #de9a9d;
+  box-shadow: none;
+}
+
