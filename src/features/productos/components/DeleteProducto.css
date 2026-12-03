@@ -393,3 +393,18 @@
 .toast-exito {
   background: #1f8a4c;
 }
+
+/* ==========================================
+   OVERLAY: queda sobre el sidebar y lo difumina
+========================================== */
+.modal-overlay.del-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(17, 55, 107, 0.55);
+  backdrop-filter: blur(2px);
+}

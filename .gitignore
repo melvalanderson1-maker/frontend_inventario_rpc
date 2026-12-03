@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -8,19 +9,31 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules/
+
+# Variables de entorno
 .env
+.env.*
+local.env
+**/.env
+**/.env.*
+**/local.env
+*.local
+**/*.local
+.localenv
+**/.localenv
+
+# Archivos del sistema
 .DS_Store
+
+# Carpetas de compilación
 dist/
 build/
-dist
-dist-ssr
-*.local
+dist-ssr/
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj

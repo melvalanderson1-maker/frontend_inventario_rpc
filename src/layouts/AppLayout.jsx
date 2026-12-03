@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import "./Sidebar.css";
 import "./layout.css";
+import Topbar from "./Topbar";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
 
@@ -77,6 +78,7 @@ export default function AppLayout() {
     <div className="ventas-shell">
       {/* Un solo menú para todos los roles */}
       <Sidebar open={menuOpen} setOpen={setMenuOpen} />
+      <Topbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className={`ventas-main ${!menuOpen ? "full" : ""}`}>
         
         {/* ===== Cabecera ===== */}

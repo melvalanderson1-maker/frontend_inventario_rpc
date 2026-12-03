@@ -1711,30 +1711,28 @@
 }
 
 
-/* tonos (compartidos por leyenda, etiqueta y fila) */
-.estado--rojo    { --dot: #ef4444; background: #fee2e2; color: #991b1b; }
-.estado--naranja { --dot: #f59e0b; background: #fef3c7; color: #92400e; }
-.estado--verde   { --dot: #22c55e; background: #d1fae5; color: #065f46; }
-.estado--gris    { --dot: #94a3b8; background: #e5e7eb; color: #374151; }
+/* tonos de rotación: píldora suave con borde, sin punto */
+.estado--rojo    { background: #fef2f2; color: #b91c1c; --bd: #fecaca; }
+.estado--naranja { background: #fffbeb; color: #b45309; --bd: #fde68a; }
+.estado--verde   { background: #f0fdf4; color: #15803d; --bd: #bbf7d0; }
+.estado--gris    { background: #f1f5f9; color: #475569; --bd: #e2e8f0; }
 
-/* etiqueta con punto (solo dentro de esta tabla, no afecta a Historial) */
+/* etiqueta en una sola línea y siempre encerrada (solo en esta tabla) */
 .tabla-stock-dashboard .estado {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  padding: 4px 10px;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+  padding: 3px 11px;
+  border: 1px solid var(--bd, transparent);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-}
-
-.tabla-stock-dashboard .estado::before {
-  content: "";
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--dot);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent);
 }
 
 /* ================= DETALLE INVENTARIO: FILAS DE ALTURA FIJA ================= */
@@ -1799,12 +1797,6 @@
   word-break: break-word;
 }
 
-/* etiqueta de rotación completa y legible */
-.tabla-stock-dashboard .estado {
-  font-size: 11.5px;
-  padding: 4px 10px;
-  overflow: visible;
-}
 /* ===== RESUMEN MENSUAL: fondo suave azulado (igual que las cards de productos) ===== */
 .inventory-dashboard .tl-card {
   background: linear-gradient(180deg, #f7fafe 0%, #e9f1fb 100%);
@@ -1862,4 +1854,88 @@
 /* el de Inmovilizado conserva su borde ámbar */
 .inventory-dashboard .dk-card.dk-card--warn {
   border-color: #f3dd9a;
+}
+/* ===== DETALLE INVENTARIO: TARJETAS EN MÓVIL ===== */
+@media (max-width: 768px) {
+  .inventory-dashboard .ti-search {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .inventory-dashboard .ti-toolbar .pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .inventory-dashboard .historial-container {
+    overflow-x: visible;
+  }
+
+  .inventory-dashboard .tabla-stock-dashboard {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* sin cabecera: cada fila lleva sus propias etiquetas */
+  .inventory-dashboard .tabla-stock-dashboard .fila.header {
+    display: none;
+  }
+
+  /* cada fila = tarjeta de 2 columnas, altura libre */
+  .inventory-dashboard .tabla-stock-dashboard .fila:not(.header) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    height: auto;
+    gap: 10px 12px;
+    padding: 12px;
+  }
+
+  .inventory-dashboard .tabla-stock-dashboard .fila:not(.header) > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
+    min-width: 0;
+    text-align: left;
+    white-space: normal;
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  /* etiqueta pequeña sobre cada dato */
+  .inventory-dashboard .tabla-stock-dashboard .fila:not(.header) > div[data-label]::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7a889c;
+  }
+
+  /* celdas sin etiqueta (producto): anula el ::before antiguo */
+  .inventory-dashboard .tabla-stock-dashboard .fila > div:not([data-label])::before {
+    display: none;
+  }
+
+  /* producto: foto + nombre, ocupa todo el ancho y va primero */
+  .inventory-dashboard .tabla-stock-dashboard .fila:not(.header) > div.celda-prod {
+    grid-column: 1 / -1;
+    order: -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inventory-dashboard .celda-prod img {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* rotación: ocupa toda la fila, la píldora no se estira */
+  .inventory-dashboard .tabla-stock-dashboard .fila:not(.header) > div.celda-rot {
+    grid-column: 1 / -1;
+    overflow: visible;
+  }
 }

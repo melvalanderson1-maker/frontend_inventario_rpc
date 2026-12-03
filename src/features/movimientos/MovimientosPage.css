@@ -112,7 +112,7 @@
 }
 
 .mov-tab.is-active {
-  background: var(--mov-oscuro);
+  background: #111827;
   color: #fff;
   box-shadow: 0 4px 12px rgba(17, 24, 39, 0.22);
 }

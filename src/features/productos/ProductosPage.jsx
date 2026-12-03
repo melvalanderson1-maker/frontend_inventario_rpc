@@ -344,7 +344,9 @@ export default function ProductosPage() {
   const [escuchando, setEscuchando] = useState(false);
 
   const [totalProductos, setTotalProductos] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(
+    parseInt(searchParams.get("page") || "1", 10)
+  );
   const [itemsPerPage, setItemsPerPage] = useState(
     parseInt(searchParams.get("limit") || "20", 10)
   );
@@ -400,9 +402,10 @@ export default function ProductosPage() {
     if (stock !== "todos") params.stock = stock;
     if (categoria !== "todas") params.categoria = categoria;
     if (itemsPerPage !== 20) params.limit = String(itemsPerPage);
+    if (currentPage > 1) params.page = String(currentPage);
     setSearchParams(params, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, tipoProducto, stock, categoria, itemsPerPage]);
+  }, [search, tipoProducto, stock, categoria, itemsPerPage, currentPage]);
 
   /* ---------- Categorías ---------- */
   useEffect(() => {
@@ -420,7 +423,13 @@ export default function ProductosPage() {
   }, [search]);
 
   /* ---------- Cambiar filtro => página 1 ---------- */
+  const filtrosPrevios = useRef(
+    `${debouncedSearch}|${tipoProducto}|${categoria}|${stock}`
+  );
   useEffect(() => {
+    const actuales = `${debouncedSearch}|${tipoProducto}|${categoria}|${stock}`;
+    if (filtrosPrevios.current === actuales) return; // no cambió nada: conserva la página
+    filtrosPrevios.current = actuales;
     setCurrentPage(1);
   }, [debouncedSearch, tipoProducto, categoria, stock]);
 
@@ -462,6 +471,18 @@ export default function ProductosPage() {
   useEffect(() => {
     cargarProductos();
   }, [cargarProductos]);
+
+    /* ---------- Al volver del detalle: ubicar el producto ---------- */
+  const yaUbicado = useRef(false);
+  useEffect(() => {
+    const from = searchParams.get("from");
+    if (!from || loading || yaUbicado.current || productos.length === 0) return;
+    const el = document.getElementById(`producto-${from}`);
+    if (el) {
+      yaUbicado.current = true;
+      el.scrollIntoView({ block: "center" });
+    }
+  }, [productos, loading, searchParams]);
 
     useRealtime(
     ["productos:cambio", "stock:cambio"],
@@ -617,7 +638,10 @@ export default function ProductosPage() {
       search,
       tipo: tipoProducto,
       stock,
-      categoria
+      categoria,
+      page: String(currentPage),
+      limit: String(itemsPerPage),
+      from: String(id) // para resaltar/ubicar el producto al volver
     }).toString()}`;
 
   const primeraCarga = loading && productos.length === 0 && !error;
@@ -893,6 +917,7 @@ export default function ProductosPage() {
                 return (
                   <article
                     key={p.id}
+                    id={`producto-${p.id}`}
                     className={`pp-card ${seleccionados[p.id] ? "seleccionada" : ""}`}
                   >
                     <div className="pp-card-media">

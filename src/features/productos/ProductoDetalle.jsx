@@ -86,6 +86,8 @@ export default function ProductoDetalle() {
   const [tipo, setTipo] = useState(searchParams.get("tipo") || "todos");
   const [stock, setStock] = useState(searchParams.get("stock") || "todos");
   const [categoria, setCategoria] = useState(searchParams.get("categoria") || "todas");
+  const pageLista = searchParams.get("page") || "1";
+  const limitLista = searchParams.get("limit") || "20";
 
   const { id } = useParams();
   const navigate = useNavigate();
@@ -130,6 +132,22 @@ const [toast, setToast] = useState(null);
     setSearchParams(p, { replace: true });
   };
 
+    // Si la URL cambia (por ejemplo, desde una notificación), sincroniza la pestaña
+  useEffect(() => {
+    const t = searchParams.get("tab");
+    if (t && tabsDisponibles.some((x) => x.key === t)) setTab(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.get("tab")]);
+
+  // Selecciona la variante indicada en la URL (?variante=ID)
+  useEffect(() => {
+    const vId = Number(searchParams.get("variante"));
+    if (!vId || !producto?.variantes) return;
+    const v = producto.variantes.find((x) => x.id === vId);
+    if (v) setVarianteActiva(v);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.get("variante"), producto?.id]);
+  
   // Mostrar notificación recibida
   useEffect(() => {
     if (location.state?.toast) {
@@ -201,6 +219,8 @@ const [toast, setToast] = useState(null);
                   tipo,
                   stock,
                   categoria,
+                  page: pageLista,
+                  limit: limitLista,
                 }).toString(),
               })
             }

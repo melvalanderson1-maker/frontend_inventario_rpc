@@ -80,15 +80,6 @@ export default function Sidebar({ open: propOpen, setOpen: setPropOpen }) {
   const [openLocal, setOpenLocal] = useState(propOpen ?? true);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
-    const [dark, setDark] = useState(
-    () => localStorage.getItem("theme") === "dark"
-  );
-
-  useEffect(() => {
-    const theme = dark ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [dark]);
 
   const controlled =
     typeof propOpen === "boolean" && typeof setPropOpen === "function";
@@ -141,18 +132,7 @@ export default function Sidebar({ open: propOpen, setOpen: setPropOpen }) {
 
   return (
     <>
-      {!isOpen && (
-        <button
-          type="button"
-          className="mv-toggle"
-          onClick={() => setOpen(true)}
-          title="Mostrar menú"
-          aria-label="Mostrar menú"
-          aria-expanded="false"
-        >
-          <Icon name="menu" size={22} />
-        </button>
-      )}
+
 
       {/* Fondo oscuro para cerrar el menú tocando fuera (solo celular) */}
       {isOpen && (
@@ -169,7 +149,11 @@ export default function Sidebar({ open: propOpen, setOpen: setPropOpen }) {
       >
         <div className="mv-head">
           <div className="mv-brand">
-            <span className="mv-brand-mark" aria-hidden="true" />
+            <img
+              src="/images/logo1.png"
+              alt="Logo Grupo RPC"
+              className="mv-brand-logo"
+            />
             <span className="mv-brand-text">
               <small>GRUPO RPC</small>
               <strong>Inventario</strong>
@@ -206,17 +190,6 @@ export default function Sidebar({ open: propOpen, setOpen: setPropOpen }) {
         </nav>
 
         <div className="mv-footer">
-
-          <button
-            type="button"
-            className="mv-theme"
-            onClick={() => setDark((d) => !d)}
-            aria-pressed={dark}
-            title={dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          >
-            <Icon name={dark ? "sun" : "moon"} size={18} />
-            <span>{dark ? "Modo claro" : "Modo oscuro"}</span>
-          </button>
 
           <div className="mv-user">
 

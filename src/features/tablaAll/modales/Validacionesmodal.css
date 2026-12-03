@@ -992,41 +992,61 @@
   box-shadow: 0 4px 10px rgba(217, 86, 92, 0.25);
 }
 /* ==========================================================
-   VALIDACIÓN LOGÍSTICA - verde dominante + inputs flotantes
+   VALIDACIÓN LOGÍSTICA - estilo crear productos
+   (verde solo en botones)
 ========================================================== */
 
 .mov-modal.verde {
-  --v-main: #15803d;
-  --v-main-dark: #116a32;
-  --v-ink: #14532d;
-  --v-label: #166534;
-  --v-muted: #6b8a77;
-  --v-panel: #ffffff;
+  --v-main: #16a34a;
+  --v-main-dark: #15803d;
+  --v-ink: #111827;
+  --v-label: #374151;
+  --v-muted: #6b7280;
+  --v-panel: #f4f6fb;
   --v-card: #ffffff;
-  --v-border: #cfe6d7;
-  --v-ring: rgba(21, 128, 61, 0.16);
+  --v-border: #e5e7eb;
+  --v-accent: #2563eb;
+  --v-ring: rgba(37, 99, 235, 0.15);
 
-  border: 1px solid var(--v-border);
-  border-top: 4px solid var(--v-main);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(20, 83, 45, 0.2);
+  border: 2px solid var(--v-main) !important;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+  outline: none !important;
 }
 
 /* Encabezado */
 .mov-modal.verde > h2 {
-  color: var(--v-ink);
+  color: var(--v-main-dark);
   background: #fff;
-  border-bottom: 0;
+  border-bottom: 1px solid var(--v-border);
+  padding: 10px 22px;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0;
+  line-height: 1.2;
 }
 .mov-modal.verde > h2::after { display: none; }
 
-/* Cuerpo */
+.mov-modal.verde > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mov-modal.verde .vl-title-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--v-main);
+  background: #d4e9db;
+  border-radius: 10px;
+}
+
+/* Cuerpo con fondo gris azulado */
 .mov-modal.verde .mov-modal-body {
   padding: 18px 22px;
-  background: var(--v-card);
+  background: var(--v-panel);
 }
 
 /* Layout: Producto | Datos */
@@ -1037,27 +1057,27 @@
   align-items: stretch;
 }
 
-/* Cajas */
+/* Contenedores = tarjetas blancas con sombra suave */
 .mov-modal.verde .vl-box {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: 16px 18px;
+  padding: 18px;
   background: #fff;
-  border: 1px solid var(--v-border);
-  border-radius: 14px;
-  box-shadow: none;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
-.mov-modal.verde .vl-box--prod { background: var(--v-panel); }
+.mov-modal.verde .vl-box--prod { background: #fff; }
 
 .mov-modal.verde .vl-box-title {
   margin: 0;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--v-main);
+  color: #15803D
 }
 
 /* Producto */
@@ -1078,33 +1098,34 @@
   height: 170px;
   background: #fff;
   border: 1px solid var(--v-border);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .mov-modal.verde .mov-product-card h3 {
   margin: 0 0 3px;
   color: var(--v-ink);
   font-size: 14px;
+  font-weight: 600;
   line-height: 1.2;
 }
 .mov-modal.verde .mov-product-card p {
   margin: 3px 0;
   color: var(--v-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.3;
 }
 .mov-modal.verde .mov-product-card p strong {
   color: var(--v-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* ÚNICO lugar con amarillo: Observaciones de compras */
+/* Observaciones de compras: crema con borde izquierdo dorado */
 .mov-modal.verde .vl-box--prod .mov-info-box.compras {
   margin: 8px 0 0;
   padding: 10px 12px;
-  color: #8a6200;
-  background: #fff6d6;
-  border: 0;
-  border-left: 0;
+  color: #7a5a0a;
+  background: #fef7df;
+  border: 1px solid #f6e4a8;
+  border-left: 4px solid #f2b81f;
   border-radius: 10px;
   font-size: 12px;
   line-height: 1.35;
@@ -1113,7 +1134,7 @@
   margin-bottom: 3px;
   color: #6b4d06;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* ================= CAMPOS FLOTANTES ================= */
@@ -1123,13 +1144,11 @@
   padding-top: 6px;
 }
 
-/* cada celda es la referencia de su etiqueta */
 .mov-modal.verde .mov-info-grid > *,
 .mov-modal.verde .vl-file {
   position: relative;
 }
 
-/* etiqueta sobre el borde del campo */
 .mov-modal.verde .mov-info-grid label {
   position: absolute;
   top: -8px;
@@ -1140,8 +1159,8 @@
   padding: 0 6px;
   color: var(--v-label);
   background: #fff;
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 16px;
   pointer-events: none;
 }
@@ -1152,7 +1171,7 @@
   color: var(--v-ink);
   background: #fff;
   border: 1px solid var(--v-border);
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 14px;
 }
 .mov-modal.verde .mov-info-grid input:not([type="file"]),
@@ -1168,12 +1187,12 @@
 .mov-modal.verde .mov-info-grid select:focus,
 .mov-modal.verde .mov-info-grid textarea:focus {
   background: #fff;
-  border-color: var(--v-main);
+  border-color: var(--v-accent);
   box-shadow: 0 0 0 3px var(--v-ring);
 }
 .mov-modal.verde .mov-info-grid input:disabled {
   color: var(--v-muted);
-  background: #f1f7f3;
+  background: #f1f5f9;
   border-color: var(--v-border);
 }
 
@@ -1183,16 +1202,16 @@
   padding: 10px 8px 8px;
   color: var(--v-muted);
   background: #fff;
-  border: 1.5px dashed #a8d3b7;
-  border-radius: 12px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 8px;
 }
 .mov-modal.verde .mov-info-grid input[type="file"]:hover {
   background: var(--v-panel);
-  border-color: var(--v-main);
+  border-color: var(--v-accent);
 }
 .mov-modal.verde .mov-info-grid input[type="file"]::file-selector-button {
   background: var(--v-main);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .mov-modal.verde .mov-info-grid input[type="file"]::file-selector-button:hover {
   background: var(--v-main-dark);
@@ -1203,25 +1222,37 @@
   margin-bottom: 14px;
   background: var(--v-panel);
   border: 1px solid var(--v-border);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .mov-modal.verde .preview-evidencia img { border-color: var(--v-border); }
 
-/* ================= AVISO DE ERROR (siempre visible) ================= */
+/* ================= AVISO DE ERROR ================= */
 .mov-modal.verde > .mov-error {
   flex-shrink: 0;
   width: auto;
   margin: 0 22px 12px;
   padding: 11px 14px;
-  color: #a32a30;
-  background: #fdecec;
-  border: 1px solid #f5cfd0;
-  border-left: 5px solid #e0575d;
-  border-radius: 12px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
 }
 .mov-modal.verde > .mov-error::before { content: "⚠ "; }
+.mov-modal.verde .vl-evidencia-error {
+  padding: 10px 14px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.mov-modal.verde .vl-evidencia-error::before { content: "⚠ "; }
 
 /* ================= PIE Y BOTONES ================= */
 .mov-modal.verde .mov-modal-actions {
@@ -1232,36 +1263,37 @@
 }
 .mov-modal.verde .mov-modal-actions button {
   min-height: 0;
-  padding: 12px 24px;
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
 .mov-modal.verde .mov-modal-actions button:first-child {
-  color: var(--v-ink);
-  background: #fff;
-  border: 1px solid var(--v-border);
+  color: #166534;
+  background: #ecfdf3;
+  border: 1.5px solid #3fae6a;
+  border-radius: 10px;
 }
 .mov-modal.verde .mov-modal-actions button:first-child:hover {
-  color: var(--v-ink);
-  background: var(--v-panel);
+  color: #14532d;
+  background: #d9f3e2;
   border-color: var(--v-main);
 }
 .mov-modal.verde .mov-modal-actions button:last-child {
   color: #fff;
   background: var(--v-main);
   border: 1px solid var(--v-main);
-  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.22);
+  box-shadow: 0 3px 8px rgba(22, 163, 74, 0.22);
 }
 .mov-modal.verde .mov-modal-actions button:last-child:hover:not(:disabled) {
   background: var(--v-main-dark);
   border-color: var(--v-main-dark);
-  box-shadow: 0 5px 12px rgba(21, 128, 61, 0.28);
+  box-shadow: 0 5px 12px rgba(22, 163, 74, 0.28);
   transform: none;
 }
 .mov-modal.verde .mov-modal-actions button:disabled {
-  color: #8fa89a;
-  background: #e6efe9;
+  color: #9ca3af;
+  background: #e5e7eb;
   border-color: var(--v-border);
   box-shadow: none;
 }

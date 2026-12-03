@@ -42,6 +42,7 @@ export default function ModalValidarMovimiento({
 
   const [evidenciaImagenes, setEvidenciaImagenes] = useState([]);
   const evidenciaInputRef = useRef(null);
+  const [errorEvidencia, setErrorEvidencia] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -190,7 +191,7 @@ export default function ModalValidarMovimiento({
     }
 
     if (evidenciaImagenes.length === 0) {
-      setError("Debe adjuntar al menos una imagen de evidencia");
+      setErrorEvidencia(true);
       return;
     }
 
@@ -236,7 +237,11 @@ export default function ModalValidarMovimiento({
   };
 
   const handleEvidenciaChange = (e) => {
-    if (e.target.files) setEvidenciaImagenes(Array.from(e.target.files));
+    if (e.target.files) {
+      const files = Array.from(e.target.files);
+      setEvidenciaImagenes(files);
+      if (files.length > 0) setErrorEvidencia(false);
+    }
   };
 
   const anularEvidencias = () => {
@@ -258,6 +263,22 @@ export default function ModalValidarMovimiento({
     <div className="mov-modal-backdrop">
       <div className="mov-modal large verde">
         <h2>
+          <span className="vl-title-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+          </span>
           {esCompras
             ? "Corrección de compras (rechazo de logística)"
             : esCorreccion
@@ -454,7 +475,11 @@ export default function ModalValidarMovimiento({
                     />
                   </div>
                 </div>
-
+                {errorEvidencia && evidenciaImagenes.length === 0 && (
+                  <div className="full vl-evidencia-error" role="alert">
+                    Debe adjuntar al menos una imagen de evidencia
+                  </div>
+                )}
               </div>
             </section>
           </div>       {/* cierra vl-layout */}

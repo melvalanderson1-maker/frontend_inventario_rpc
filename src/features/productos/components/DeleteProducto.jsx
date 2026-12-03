@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import api from "../../../api/api";
 import "./DeleteProducto.css";
 
@@ -103,7 +104,7 @@ export default function DeleteProducto({
     setSegundosOTP(0);
     setSegundosReenvio(0);
     setExitoMsg("");
-    }, [producto]);
+    }, [producto?.id]);
 
     // Reiniciar estados al cerrar el modal
     useEffect(() => {
@@ -237,8 +238,8 @@ export default function DeleteProducto({
   // ======= RENDER =======
   if (!abierto || !producto) return null;
 
-  return (
-    <div className="modal-overlay">
+  return createPortal(
+    <div className="modal-overlay del-overlay">
       <div className="modal modal-eliminar">
         <div className="del-title-row">
           <span className="del-icon">
@@ -361,6 +362,7 @@ export default function DeleteProducto({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -628,8 +628,8 @@ useEffect(() => {
 
 const ROTACION = {
   "INVENTARIO INMOVILIZADO": { tono: "rojo", label: "Inmovilizado" },
-  "ROTACION LENTA": { tono: "naranja", label: "Rotación lenta" },
-  "ROTACION NORMAL": { tono: "verde", label: "Rotación normal" },
+  "ROTACION LENTA": { tono: "naranja", label: "Lenta" },
+  "ROTACION NORMAL": { tono: "verde", label: "Normal" },
 };
 
 const getRotacion = (estado) =>
@@ -951,7 +951,7 @@ inventarioFiltrado.map((row,i)=>(
     className={`fila ${getRowColor(row.codigo_producto)}`}
   >
 
-<div className="wrap" title={row.codigo_producto}>{row.codigo_producto}</div>
+<div className="wrap" data-label="Código" title={row.codigo_producto}>{row.codigo_producto}</div>
 
 <div
   className="celda-prod"
@@ -980,17 +980,17 @@ inventarioFiltrado.map((row,i)=>(
   <span className="clamp2">{row.producto}</span>
 </div>
 
-<div className="wrap" title={row.empresa}>{row.empresa}</div>
-<div className="wrap" title={row.almacen}>{row.almacen}</div>
-<div className="wrap" title={row.fabricante}>{row.fabricante}</div>
+<div className="wrap" data-label="Empresa" title={row.empresa}>{row.empresa}</div>
+<div className="wrap" data-label="Almacén" title={row.almacen}>{row.almacen}</div>
+<div className="wrap" data-label="Fabricante" title={row.fabricante}>{row.fabricante}</div>
 
-<div className="num">{row.stock_lote}</div>
-<div className="num">{formatCurrency(row.precio_promedio_lote)}</div>
-<div className="num strong">{formatCurrency(row.valor_lote)}</div>
+<div className="num" data-label="Stock">{row.stock_lote}</div>
+<div className="num" data-label="Precio">{formatCurrency(row.precio_promedio_lote)}</div>
+<div className="num strong" data-label="Valor">{formatCurrency(row.valor_lote)}</div>
 
-<div className="ctr">{row.dias_sin_movimiento}</div>
+<div className="ctr" data-label="Días">{row.dias_sin_movimiento}</div>
 
-<div className="ctr">
+<div className="ctr celda-rot" data-label="Rotación">
 <span className={`estado estado--${getRotacion(row.estado_rotacion).tono}`}>
 {getRotacion(row.estado_rotacion).label}
 </span>

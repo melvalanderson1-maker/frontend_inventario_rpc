@@ -34,8 +34,8 @@
    SHELL
 ========================================================= */
 .ventas-shell {
-  --v-menu-w: 256px; /* ancho del sidebar: lo usan Sidebar.css y el contenido */
-
+  --v-menu-w: 256px;
+  --tb-h: 60px; /* alto de la barra superior */
   display: flex;
   min-height: 100vh;
   background: var(--rpc-bg);
@@ -66,18 +66,17 @@
   width: calc(100% - var(--v-menu-w));
   padding: clamp(16px, 2.2vw, 28px);
   padding-bottom: clamp(24px, 4vw, 48px);
-  overflow-x: visible; /* antes hidden: recortaba tablas y sombras */
+  padding-top: calc(var(--tb-h) + clamp(16px, 2.2vw, 28px));
+  overflow-x: visible; 
   transition: margin-left 0.3s var(--rpc-ease), width 0.3s var(--rpc-ease);
 }
 
-/* Menú cerrado: todo el ancho (antes el width se quedaba en -240px) */
+
 .ventas-shell .ventas-main.full {
   margin-left: 0;
   width: 100%;
-  padding-top: 30; /* espacio para el botón de abrir menú */
 }
 
-/* Nada dentro del contenido puede ensanchar la página */
 .ventas-shell .ventas-main > * {
   min-width: 0;
   max-width: 100%;
@@ -245,7 +244,7 @@
   .ventas-shell .ventas-main.full {
     margin-left: 0;
     width: 100%;
-    padding-top: 30px;
+    padding-top: calc(var(--tb-h) + 16px);
   }
 }
 

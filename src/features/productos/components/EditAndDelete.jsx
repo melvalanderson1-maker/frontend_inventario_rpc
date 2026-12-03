@@ -3,6 +3,7 @@ import api from "../../../api/api";
 import { resolveImageUrl } from "../../../utils/imageUrl";
 
 import "./EditAndDelete.css";
+import { createPortal } from "react-dom";
 
 export default function EditAndDelete({
   producto,
@@ -194,7 +195,7 @@ export default function EditAndDelete({
     ? resolveImageUrl(producto.imagen)
     : "";
 
-  return (
+  return createPortal(
     <div className="ep-overlay">
       {toast && (
         <div className={`ep-toast ep-toast--${toast.tipo}`} role="status">
@@ -465,6 +466,7 @@ export default function EditAndDelete({
           )}
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

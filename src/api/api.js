@@ -22,7 +22,6 @@ api.interceptors.request.use(config => {
 });
 
 
-
 api.interceptors.response.use(
   res => res,
   error => {
