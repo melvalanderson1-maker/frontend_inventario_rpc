@@ -1,7 +1,8 @@
 ﻿
 import React, { useEffect, useState, useCallback } from "react";
-import { useLocation, useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
-
+import { useLocation, useParams, useNavigate, useSearchParams } from "react-router-dom";
+import MovimientoEntrada from "../movimientos/MovimientoEntrada";
+import MovimientoSalida from "../movimientos/MovimientoSalida";
 import api from "../../api/api";
 import { resolveImageUrl } from "../../utils/imageUrl";
 
@@ -16,13 +17,14 @@ import TablaCambiosAlmacenPendientes from "../tablaAll/TablaCambiosAlmacenPendie
 
 import TablaStockEmpresa from "../tablaAll/TablaStockEmpresa";
 import Toast from "../ui/Toast";
+import LoadingOverlay from "../../shared/loading/LoadingOverlay";
 
-// Reemplaza estas rutas por las rutas reales de tu proyecto
 import { usePermissions } from "../../auth/usePermissions.js";
 import Can from "../../auth/Can.jsx";
 
 import "./ProductoDetalle.css";
 import useRealtime from "../../hooks/useRealtime";
+import CambioAlmacen from "../movimientos/CambioAlmacen.jsx";
 
 const TABS_COMPRAS = [
   { key: "historial", label: "Historial" },
@@ -95,6 +97,7 @@ export default function ProductoDetalle() {
 
   const [producto, setProducto] = useState(null);
   const [varianteActiva, setVarianteActiva] = useState(null);
+  const [cambioAlmacen, setCambioAlmacen] = useState(null);
   const tabsDisponibles =
     rol === "ADMIN_COMPRAS"
       ? TABS_COMPRAS
@@ -123,6 +126,7 @@ const [subTabLogistica, setSubTabLogistica] = useState("pendientes");
 const [subTabContabilidad, setSubTabContabilidad] = useState("pendientes");
 
 const [toast, setToast] = useState(null);
+const [modalMov, setModalMov] = useState(null); // "entrada" | "salida" | null
 
     // Cambia de tab y lo guarda en la URL (?tab=...) sin perder los otros filtros
   const cambiarTab = (t) => {
@@ -189,15 +193,27 @@ const [toast, setToast] = useState(null);
     cargarProducto
   );
 
-  if (!producto) {
-    return <div>Cargando producto...</div>;
-  }
 
-  const contexto = varianteActiva || producto.variantes?.[0] || producto;
-  const stockTotal = Number(contexto.stock_total) || 0;   // ← NUEVA
+  const cargando = !producto;
+  const base = producto || {};
+  const contexto = varianteActiva || base.variantes?.[0] || base;
+  const stockTotal = Number(contexto.stock_total) || 0;
+  const productoModal = {
+    ...base,
+    ...contexto,
+    descripcion: base.descripcion,
+    categoria_nombre: base.categoria_nombre
+  };
 
   return (
     <div className="detalle-container">
+
+      <LoadingOverlay
+        show={cargando}
+        fullscreen={false}
+        title="Cargando detalle producto"
+        subtitle="Obteniendo movimientos..."
+      />
 
       {toast && (
         <Toast
@@ -205,6 +221,45 @@ const [toast, setToast] = useState(null);
           message={toast.message}
           onClose={() => setToast(null)}
         />
+      )}
+
+      {modalMov === "entrada" && (
+        <MovimientoEntrada
+          productoId={contexto.id}
+          productoInicial={productoModal}  
+          onCancelar={() => setModalMov(null)}
+          onGuardarFinal={() => {
+            setModalMov(null);
+            cargarProducto();
+          }}
+        />
+      )}
+
+      {modalMov === "salida" && (
+        <MovimientoSalida
+          productoId={contexto.id}
+          productoInicial={productoModal}  
+          onCancelar={() => setModalMov(null)}
+          onGuardarFinal={() => {
+            setModalMov(null);
+            cargarProducto();
+          }}
+        />
+      )}
+
+      {cambioAlmacen && (
+        <div className="ca-overlay">
+          <CambioAlmacen
+            modoModal
+            productoId={contexto.id}
+            stockOrigen={cambioAlmacen.stockOrigen}
+            onCancelar={() => setCambioAlmacen(null)}
+            onGuardado={() => {
+              setCambioAlmacen(null);
+              cargarProducto();
+            }}
+          />
+        </div>
       )}
 
       {/* HEADER: volver a la izquierda, botones a la derecha (fuera de la tarjeta) */}
@@ -236,21 +291,23 @@ const [toast, setToast] = useState(null);
 
         <div className="detalle-actions">
           <Can permiso="movimientos:entrada">
-            <Link
-              to={`/app/movimiento/entrada/${contexto.id}`}
+            <button
+              type="button"
               className="btn-accion entrada"
+              onClick={() => setModalMov("entrada")}
             >
               + Registrar entrada
-            </Link>
+            </button>
           </Can>
 
           <Can permiso="movimientos:salida">
-            <Link
-              to={`/app/movimiento/salida/${contexto.id}`}
+            <button
+              type="button"
               className="btn-accion salida"
+              onClick={() => setModalMov("salida")}
             >
               − Registrar salida
-            </Link>
+            </button>
           </Can>
         </div>
       </div>
@@ -278,9 +335,9 @@ const [toast, setToast] = useState(null);
 
           <span className="detalle-linea" />
 
-          <p className="detalle-descripcion">{producto.descripcion}</p>
+          <p className="detalle-descripcion">{base.descripcion}</p>
 
-          {producto.variantes?.length > 0 && (
+          {base.variantes?.length > 0 && (
             <div className="detalle-variante">
               <label>Variante</label>
               <select
@@ -336,13 +393,20 @@ const [toast, setToast] = useState(null);
         </div>
 
         <div className="tabla-container">
+          {!cargando && (<>
 
           {tab === "historial" && (
             <TablaHistorial productoId={contexto.id} filtro={filtro} />
           )}
 
           {tab === "stock_empresa" && (
-            <TablaStockEmpresa productoId={contexto.id} filtro={filtro} />
+            <TablaStockEmpresa
+              productoId={contexto.id}
+              filtro={filtro}
+              onCambiarAlmacen={(stockOrigen) =>
+                setCambioAlmacen({ stockOrigen })
+              }
+            />
           )}
 
           {tab === "aprobados" && rol !== "ADMIN_MAX" && (
@@ -527,6 +591,7 @@ const [toast, setToast] = useState(null);
             />
           )}
 
+          </>)}
         </div>
       </div>
 

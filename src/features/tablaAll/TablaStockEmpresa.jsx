@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import api from "../../api/api";
 import { usePermissions } from "../../auth/usePermissions.js";
 import TablaBase, { FechaDoble } from "./TablaBase";
@@ -29,17 +28,18 @@ const formatPrecio = (p) =>
 const formatPrecio4 = (p) =>
   p === null || p === undefined ? "-" : Number(p).toFixed(4);
 
-export default function TablaStockEmpresa({ productoId, varianteId, filtro = "" }) {
+export default function TablaStockEmpresa({
+  productoId,
+  varianteId,
+  filtro = "",
+  onCambiarAlmacen,
+}) {
   const idProducto = varianteId || productoId;
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const navigate = useNavigate();
-  const { can, apiBase } = usePermissions();
-  const puedeCambiar = can("stock:modificar_empresa");
-
-  const irCambioAlmacen = (r) =>
-    navigate(`/app/cambio-almacen/${idProducto}`, { state: { stockOrigen: r } });
+const { can, apiBase } = usePermissions();
+const puedeCambiar = can("stock:modificar_empresa");
 
   const cargar = useCallback(
     (silencioso = false) => {
@@ -104,14 +104,14 @@ export default function TablaStockEmpresa({ productoId, varianteId, filtro = "" 
       ? [{
           label: "Acción",
           render: (r) => (
-            <button
-              type="button"
-              className="tm-btn-ir"
-              disabled={Number(r.cantidad) <= 0}
-              onClick={() => irCambioAlmacen(r)}
-            >
-              Cambiar almacén
-            </button>
+        <button
+          type="button"
+          className="tm-btn-ir"
+          disabled={Number(r.cantidad) <= 0}
+          onClick={() => onCambiarAlmacen?.(r)}
+        >
+          Cambiar almacén
+        </button>
           ),
         }]
       : []),

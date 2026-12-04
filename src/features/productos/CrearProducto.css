@@ -13,14 +13,32 @@
   --amarillo: #f6b100;
   --amarillo-dark: #dc9f00;
 }
+/* ================= MODAL: FONDO DIFUMINADO ================= */
+.cp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(15, 45, 85, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
 
 /* ================= LAYOUT ================= */
 .erp-form {
-  max-width: 1180px;
-  margin: auto;
-  padding: 0 24px 24px;
-  background: var(--bg);
-  min-height: 100vh;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 18px 14px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 4px 0 #f5b301,
+    0 20px 50px rgba(15, 45, 85, 0.3);
   font-family: "Inter", system-ui, sans-serif;
   color: var(--text);
 }
@@ -109,13 +127,7 @@
   box-shadow: 0 2px 6px rgba(30, 58, 110, 0.12);
 }
 
-.cp-tipo-toggle button.activo::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--amarillo);
-}
+
 
 
 .cp-btn-cerrar {
@@ -135,10 +147,10 @@
   display: flex;
   flex-direction: column;
   background: var(--card);
-  border: 1px solid var(--primary-dark);
-  border-radius: 16px;
-  padding: 18px 22px 8px;
-  margin-bottom: 16px;
+  border: 1px solid #dbe5f2;
+  border-radius: 18px;
+  padding: 14px 18px 4px;
+  margin-bottom: 12px;
 }
 
 .cp-card-head {
@@ -180,7 +192,7 @@
   position: relative;
   min-width: 0;
   margin-top: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .cp-label {
@@ -214,7 +226,7 @@
 
 .cp-field input,
 .cp-field select {
-  height: 44px;
+  height: 40px;
   padding: 0 14px;
 }
 
@@ -224,7 +236,7 @@
 }
 
 .cp-field textarea {
-  min-height: 84px;
+  min-height: 60px;
   padding: 12px 14px;
   resize: vertical;
 }
@@ -277,7 +289,7 @@
 
 .cp-image-box {
   width: 100%;
-  height: 190px;
+  height: 160px;
   display: grid;
   place-items: center;
   background: var(--azul-suave);
@@ -480,9 +492,10 @@
   justify-content: flex-end;
   gap: 12px;
   margin: 18px 0 0;
-  padding: 0;
+  padding: 14px 0 0;
   background: transparent;
   border: none;
+  border-top: 1px solid #e4ebf4;
   box-shadow: none;
 }
 
@@ -516,7 +529,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 1800;
 }
 
 .modal-card {

@@ -532,7 +532,7 @@
 .ep-flot textarea:not(:placeholder-shown) ~ label {
   top: 0;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--ep-navy);
   /* mitad superior = fondo de la tarjeta, mitad inferior = fondo del input */
   background: linear-gradient(to bottom, var(--ep-surface) 50%, #ffffff 50%);

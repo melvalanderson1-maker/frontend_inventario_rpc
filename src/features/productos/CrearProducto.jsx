@@ -1,7 +1,9 @@
 ﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import api from "../../api/axios";
 import { useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
 import "./CrearProducto.css";
+import MovimientoSaldoInicial from "../Movimientos/MovimientoSaldoInicial";
 
 function Svg({ children }) {
   return (
@@ -138,7 +140,7 @@ function CampoSelectNuevo({
   );
 }
 
-export default function CrearProducto() {
+export default function CrearProducto({ onCerrar, onGuardado } = {}) {
   const navigate = useNavigate();
 
   const [tipoProducto, setTipoProducto] = useState("simple");
@@ -152,6 +154,8 @@ export default function CrearProducto() {
   const [tipoMovimiento, setTipoMovimiento] = useState("saldo_inicial");
 
   const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false);
+  const [productoCreadoId, setProductoCreadoId] = useState(null);
+  const [cerrandoMov, setCerrandoMov] = useState(false);
 
   const [codigoExiste, setCodigoExiste] = useState(false);
   const [verificandoCodigo, setVerificandoCodigo] = useState(false);
@@ -598,7 +602,9 @@ export default function CrearProducto() {
       });
 
       if (crearMovimiento) {
-        navigate(`/app/movimiento/${tipoMovimiento}/${res.data.productoId}`);
+        setProductoCreadoId(res.data.productoId);
+      } else if (onGuardado) {
+        onGuardado();
       } else {
         navigate("/app/productos");
       }
@@ -636,11 +642,29 @@ export default function CrearProducto() {
     return variantes.some(v => v.codigo_modelo === codigo);
   };
 
+    const finalizarFlujo = () => {
+    if (onGuardado) onGuardado();
+    else navigate("/app/productos");
+  };
+
+  // Animación de salida del modal de saldo inicial (220 ms) y luego cierra todo
+  const cerrarMovimiento = () => {
+    setCerrandoMov(true);
+    setTimeout(finalizarFlujo, 220);
+  };
+
+  const cerrar = () => {
+    if (onCerrar) onCerrar();
+    else navigate(-1);
+  };
+
   /* =========================
      RENDER
   ==========================*/
-  return (
-    <div className="erp-form">
+  return createPortal(
+    <>
+    <div className="cp-overlay">
+    <div className={`erp-form ${productoCreadoId ? "atras" : ""}`}>
       <header className="erp-header">
         <div>
           <h2>Registro de producto</h2>
@@ -678,7 +702,7 @@ export default function CrearProducto() {
           <button
             type="button"
             className="cp-btn-cerrar"
-            onClick={() => navigate(-1)}
+            onClick={cerrar}
             title="Volver"
           >
             ✕
@@ -1055,7 +1079,7 @@ export default function CrearProducto() {
       </section>
 
       <footer className="acciones">
-        <button type="button" onClick={() => navigate(-1)}>Cancelar</button>
+        <button type="button" onClick={cerrar}>Cancelar</button>
         <button
           type="button"
           onClick={guardar}
@@ -1168,5 +1192,21 @@ export default function CrearProducto() {
       )}
 
     </div>
+    </div>
+
+    {/* ================= MODAL SALDO INICIAL (sobre el modal de producto) ================= */}
+    {productoCreadoId && (
+      <div className={`cp-mov-overlay ${cerrandoMov ? "saliendo" : ""}`}>
+        <MovimientoSaldoInicial
+          modoModal
+          productoId={productoCreadoId}
+          tipo={tipoMovimiento}
+          onGuardado={cerrarMovimiento}
+          onCancelar={cerrarMovimiento}
+        />
+      </div>
+    )}
+    </>,
+    document.body
   );
 }

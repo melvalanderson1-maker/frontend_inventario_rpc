@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { resolveImageUrl } from "../../utils/imageUrl";
 import Toast from "../ui/Toast.jsx";
 import "./MovimientoEntradaSalida.css";
+import { createPortal } from "react-dom";
 
 /* Contenedor con label flotante sobre el borde */
 function CampoFlotante({ label, error, className = "", children }) {
@@ -73,7 +74,7 @@ function SelectNuevo({
           onClick={modoNuevo ? volverALista : activarNuevo}
           title={modoNuevo ? "Elegir de la lista" : "Crear uno nuevo"}
         >
-          {modoNuevo ? "↩ Usar lista" : "+ Crear nuevo"}
+          {modoNuevo ? "←" : "+ Nuevo"}
         </button>
       </div>
     </CampoFlotante>
@@ -83,16 +84,18 @@ function SelectNuevo({
 export default function MovimientoEntrada({
   modoEmbedded = false,
   tipo: tipoProp,
+  productoId: productoIdProp,
+  productoInicial,
   onGuardarFinal,
   onCancelar
 }) {
   const params = useParams();
   const navigate = useNavigate();
 
-  const productoIdParam = params.productoId;
+  const productoIdParam = productoIdProp ?? params.productoId;
   const tipo = modoEmbedded ? tipoProp : "entrada";
 
-  const [producto, setProducto] = useState(null);
+  const [producto, setProducto] = useState(productoInicial || null);
   const [variantes, setVariantes] = useState([]);
   const [varianteActiva, setVarianteActiva] = useState(null);
 
@@ -536,9 +539,16 @@ export default function MovimientoEntrada({
   /* =====================================================
      UI
   ===================================================== */
+const esModal = !modoEmbedded;
+
+const cancelar = () => {
+  if (onCancelar) onCancelar();
+  else navigate(-1);
+};
+
   const mostrarProducto = !modoEmbedded && productoEnUso;
 
-  return (
+  const contenido = (
     <div className="me-page">
       {toast && <div className={`mov-toast ${toast.type}`}>{toast.msg}</div>}
 
@@ -585,6 +595,32 @@ export default function MovimientoEntrada({
         </div>
       )}
 
+      {esModal && (
+        <header className="me-modal-head">
+          <div>
+            <h2>Registrar movimiento entrada</h2>
+            <p>{productoEnUso?.codigo_modelo || producto?.codigo}</p>
+          </div>
+
+          <div className="me-modal-head-right">
+            <span className="me-stock-pill">
+              Stock <strong>{stockActual}</strong>
+            </span>
+            <button
+              type="button"
+              className="me-modal-close"
+              onClick={cancelar}
+              aria-label="Cerrar"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+      )}
+
       <div className={`me-layout ${mostrarProducto ? "" : "solo"}`}>
 
         {/* ============ IZQUIERDA: IMAGEN + DATOS FIJOS ============ */}
@@ -592,7 +628,12 @@ export default function MovimientoEntrada({
           <aside className="me-side">
             <div className="me-img">
               {productoEnUso.imagen ? (
-                <img src={resolveImageUrl(productoEnUso.imagen)} alt="" />
+                <img
+  src={resolveImageUrl(productoEnUso.imagen)}
+  alt=""
+  loading="eager"
+  decoding="async"
+/>
               ) : (
                 <span>Sin imagen</span>
               )}
@@ -600,17 +641,8 @@ export default function MovimientoEntrada({
 
             <div className="me-info">
               <h4 className="me-info-desc">{producto.descripcion}</h4>
-              <p className="me-info-cod">
-                {productoEnUso.codigo_modelo || producto.codigo}
-              </p>
               <p className="me-info-row">
                 Categoría: <strong>{producto.categoria_nombre || "-"}</strong>
-              </p>
-              <p className="me-info-row">
-                Stock actual:{" "}
-                <span className={`me-pill-sm ${stockOk ? "ok" : "out"}`}>
-                  {stockActual}
-                </span>
               </p>
             </div>
           </aside>
@@ -626,7 +658,7 @@ export default function MovimientoEntrada({
               </svg>
             </span>
             <div>
-              <h3>Movimiento de entrada</h3>
+              <h3>Datos del movimiento entrada</h3>
               <p>Registra el ingreso de stock al almacén</p>
             </div>
             {variantes.length > 1 && (
@@ -784,29 +816,38 @@ export default function MovimientoEntrada({
               />
             </CampoFlotante>
           </div>
-
-          <div className="me-actions">
-            <button
-              type="button"
-              className="me-btn"
-              onClick={() => {
-                if (modoEmbedded && onCancelar) onCancelar();
-                else navigate(-1);
-              }}
-            >
-              Cancelar
-            </button>
-            <button
-              type="button"
-              className="me-btn primary"
-              onClick={confirmarGuardar}
-              disabled={loading || totalListas === 0}
-            >
-              Guardar
-            </button>
-          </div>
         </section>
       </div>
+
+      <div className="me-actions">
+        <button
+          type="button"
+          className="me-btn"
+          onClick={cancelar}
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          className="me-btn primary"
+          onClick={confirmarGuardar}
+          disabled={loading || totalListas === 0}
+        >
+          Guardar
+        </button>
+      </div>
     </div>
+  );
+
+  if (!esModal) return contenido;
+
+  return createPortal(
+    <div
+      className="me-overlay entrada"
+      onMouseDown={e => e.target === e.currentTarget && cancelar()}
+    >
+      {contenido}
+    </div>,
+    document.body
   );
 }

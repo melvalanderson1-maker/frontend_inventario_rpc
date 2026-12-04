@@ -291,7 +291,7 @@
 .me-info { padding: 0 6px 6px; }
 .me-info-desc {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
   color: var(--me-titulo);
@@ -512,4 +512,556 @@
 .mov-modal:has(.btn-danger) .mov-modal-icon {
   background: #fdecec;
   color: #d32f2f;
+}
+
+/* ===== MODAL ENTRADA/SALIDA: ESTILO "EDITAR PRODUCTO" ===== */
+
+/* Tarjetas internas (imagen/datos y formulario) */
+.me-overlay .me-side,
+.me-overlay .me-card {
+  background: #f6f9fe;
+  border: 1px solid #dbe5f2;
+  border-radius: 18px;
+}
+
+/* Cabecera */
+.me-overlay .me-card-head {
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e4ebf4;
+}
+.me-overlay .me-card-head h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #123e70;
+}
+.me-overlay .me-card-head p {
+  color: #7b8aa0;
+}
+.me-overlay .me-icon {
+  background: #e8f0fa;
+  color: #0f5fb8;
+  border: 1px solid #dbe5f2;
+  border-radius: 12px;
+}
+
+/* Pastilla "X / Y listas" (tono amarillo suave como el "Stock 9") */
+.me-overlay .me-pill.info {
+  background: #fff4cc;
+  color: #123e70;
+  border: 1px solid #f5d774;
+}
+
+/* Campos */
+.me-overlay .me-label {
+  color: #123e70;
+  font-weight: 800;
+}
+.me-overlay .me-field input,
+.me-overlay .me-field select,
+.me-overlay .me-field textarea {
+  background: #fff;
+  color: #123e70;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+}
+.me-overlay .me-field input[readonly] {
+  color: #7b8aa0;
+}
+.me-overlay .me-field input:focus,
+.me-overlay .me-field select:focus,
+.me-overlay .me-field textarea:focus {
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.12);
+}
+
+/* Botones "+ Nuevo" / "← volver" (como "Seleccionar imagen") */
+.me-overlay .me-nuevo-btn,
+.me-overlay .me-volver {
+  background: #e8f0fa;
+  color: #0f5fb8;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.me-overlay .me-nuevo-btn:hover,
+.me-overlay .me-volver:hover {
+  background: #d9e8f8;
+}
+
+/* Barra de variantes */
+.me-overlay .me-toolbar {
+  background: #fff;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+}
+
+/* Pie con línea separadora y botones */
+.me-overlay .me-actions {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e4ebf4;
+}
+.me-overlay .me-btn {
+  border-radius: 14px;
+  font-weight: 800;
+}
+/* Cancelar: blanco con borde */
+.me-overlay .me-actions .me-btn:not(.primary) {
+  background: #fff;
+  color: #123e70;
+  border: 1px solid #dbe5f2;
+}
+.me-overlay .me-actions .me-btn:not(.primary):hover {
+  background: #f6f9fe;
+}
+/* Guardar / Registrar: azul */
+.me-overlay .me-btn.primary {
+  background: #0f5fb8;
+  color: #fff;
+}
+.me-overlay .me-btn.primary:hover {
+  background: #0c4f9a;
+}
+
+/* ===== MODAL: FONDO DIFUMINADO ===== */
+.me-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(15, 45, 85, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.me-overlay .me-page {
+  /* colores del estilo "Editar producto" (cambian todo lo que usa var(--me-...)) */
+  --me-bg: #ffffff;
+  --me-card: #f6f9fe;
+  --me-borde: #dbe5f2;
+  --me-titulo: #123e70;
+  --me-label: #123e70;
+  --me-suave: #7b8aa0;
+  --me-azul: #0f5fb8;
+  --me-azul-suave: #e8f0fa;
+
+  width: 100%;
+  max-width: 1080px;
+  max-height: none;
+  overflow-y: visible;
+  padding: 22px;
+  background: #fff;
+  border-radius: 22px;
+  /* franja dorada superior */
+  box-shadow:
+    inset 0 4px 0 #f5b301,
+    0 20px 50px rgba(15, 45, 85, 0.3);
+}
+/* ===== MODAL ENTRADA/SALIDA: ESPACIO OPTIMIZADO ===== */
+
+/* Panel izquierdo más angosto = más ancho para el formulario.
+   align-items:start elimina el espacio vacío bajo el formulario */
+.me-overlay .me-layout {
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.me-overlay .me-page {
+  gap: 0;
+  min-height: 0;
+}
+
+/* Imagen sin fondo blanco: el blanco del JPG se funde con el fondo de la tarjeta */
+.me-overlay .me-side .me-img img {
+  mix-blend-mode: multiply;
+}
+
+/* Formulario: 2 columnas, más compacto */
+.me-overlay .me-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  padding-top: 4px;
+}
+
+/* Almacén (3er campo) ocupa línea completa y va primero */
+.me-overlay .me-grid > .me-field:nth-child(3) {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+/* Precio histórico (solo aparece si hay varios): línea completa, debajo de cantidad/precio */
+.me-overlay .me-grid > .me-field:has(> select:not([name])) {
+  grid-column: 1 / -1;
+  order: 50;
+}
+
+/* Observaciones siempre al final */
+.me-overlay .me-grid > .me-full {
+  order: 100;
+}
+.me-overlay .me-field textarea {
+  height: 64px;
+  min-height: 64px;
+  padding: 10px 16px 18px;
+  resize: none;
+}
+
+/* Botón "+ Crear nuevo" más compacto para que el nombre no se corte */
+.me-overlay .me-nuevo-btn {
+  padding: 0 10px;
+  font-size: 12px;
+}
+.me-overlay .me-select-nuevo select {
+  padding-left: 12px;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+}
+
+/* Menos espacio entre el formulario y los botones */
+.me-overlay .me-actions {
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+/* ===== RESPONSIVE (para no romper celular) ===== */
+@media (max-width: 900px) {
+  .me-overlay .me-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .me-overlay .me-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== MODAL: CABECERA + ALTURAS IGUALES (ESTILO EDITAR PRODUCTO) ===== */
+
+/* El modal ya no tiene padding: la cabecera y el pie ocupan todo el ancho */
+.me-overlay .me-page {
+  padding: 0;
+  gap: 0;
+  background: #fff;
+}
+
+/* Cabecera: título + código a la izquierda, stock y X a la derecha */
+.me-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #e4ebf4;
+  
+}
+.me-modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #123e70;
+}
+.me-modal-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7b8aa0;
+}
+.me-modal-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.me-stock-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff4cc;
+  border: 1px solid #f5d774;
+  color: #123e70;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.me-stock-pill strong {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.me-modal-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+  color: #123e70;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.me-modal-close:hover {
+  background: #e8f0fa;
+}
+
+/* Cuerpo: los dos contenedores con la MISMA altura */
+.me-overlay .me-layout {
+  align-items: stretch;
+  padding: 18px 22px 0;
+  gap: 14px;
+}
+.me-overlay .me-side {
+  position: static;
+}
+.me-overlay .me-side .me-img {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 160px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.me-overlay .me-side .me-img img {
+  padding: 0;
+}
+
+/* Encabezado interno de la tarjeta (como "Datos del producto") */
+.me-overlay .me-card-head {
+  padding-bottom: 0;
+  margin-bottom: 16px;
+  border-bottom: 0;
+}
+.me-overlay .me-card-head h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f5fb8;
+}
+.me-overlay .me-card-head p {
+  font-size: 12px;
+  color: #7b8aa0;
+}
+
+/* Pie: ahora está fuera de la tarjeta, con línea y ancho completo */
+.me-overlay .me-actions {
+  margin-top: 18px;
+  padding: 14px 22px;
+  border-top: 1px solid #e4ebf4;
+}
+/* ===== PANEL PRODUCTO: ancho automático (260px mínimo, 380px máximo) ===== */
+.me-overlay .me-layout {
+  grid-template-columns: fit-content(420px) minmax(0, 1fr);
+}
+.me-overlay .me-side {
+  min-width: 230px;
+  max-width: none;
+}
+
+/* ===== DETALLE DEL PRODUCTO: tarjeta blanca ===== */
+.me-overlay .me-info {
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* Descripción: título con línea punteada abajo */
+.me-overlay .me-info-desc {
+  margin: 0 0 4px;
+  padding-bottom: 6px;
+  border-bottom: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #123e70;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Código: pastilla azul */
+.me-overlay .me-info-cod {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e8f0fa;
+  color: #0f5fb8;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Categoría y Stock: etiqueta a la izquierda, valor a la derecha */
+.me-overlay .me-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid #edf1f6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7b8aa0;
+}
+.me-overlay .me-info-row strong {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  color: #123e70;
+}
+.me-overlay .me-pill-sm {
+  padding: 3px 12px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .me-overlay .me-layout { grid-template-columns: 1fr; }
+  .me-overlay .me-side { max-width: none; }
+}
+/* ===== COLORES SEGÚN TIPO DE MOVIMIENTO ===== */
+
+/* ENTRADA: VERDE */
+.me-overlay.entrada .me-modal-head h2 {
+  color: #1f8a4c;
+}
+
+.me-overlay.entrada .me-page {
+  box-shadow: inset 0 4px 0 #1f8a4c,
+              0 20px 50px rgba(15, 45, 85, 0.3);
+}
+
+.me-overlay.entrada .me-card {
+  border-color: #dbe5f2;
+}
+
+/* SALIDA: ROJO */
+.me-overlay.salida .me-modal-head h2 {
+  color: #c62828;
+}
+
+.me-overlay.salida .me-page {
+  box-shadow: inset 0 4px 0 #c62828,
+              0 20px 50px rgba(15, 45, 85, 0.3);
+}
+
+.me-overlay.salida .me-card {
+  border-color: #dbe5f2;
+}
+.me-overlay.salida .me-img,
+.me-overlay.salida .me-upload,
+.me-overlay.salida .me-evidencia {
+  border-color: #f0baba;
+}
+.me-overlay input::placeholder,
+.me-overlay textarea::placeholder,
+.me-overlay select {
+  font-size: 14px;
+}
+/* ===== MODAL ENTRADA/SALIDA: COMPACTO, 2 CAMPOS POR LÍNEA, CENTRADO ===== */
+
+/* Centrado vertical y horizontal.
+   margin:auto centra cuando sobra espacio y, si el contenido es más alto
+   que la pantalla, deja hacer scroll sin cortar la parte de arriba. */
+.me-overlay .me-page {
+  max-width: 980px;
+  margin: auto;
+}
+
+/* Cabecera del modal */
+.me-modal-head { padding: 14px 20px 12px; }
+.me-modal-head h2 { font-size: 18px; }
+.me-stock-pill { padding: 6px 14px; font-size: 13px; }
+.me-stock-pill strong { font-size: 15px; }
+.me-modal-close { width: 38px; height: 38px; border-radius: 12px; }
+
+/* Cuerpo: panel de producto más angosto y menos espacio */
+.me-overlay .me-layout {
+  grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+  padding: 14px 20px 0;
+  gap: 14px;
+}
+.me-overlay .me-side { padding: 10px; gap: 10px; }
+.me-overlay .me-side .me-img { min-height: 150px; }
+.me-overlay .me-info { padding: 8px 10px; }
+
+/* Tarjeta del formulario */
+.me-overlay .me-card { padding: 14px 16px 6px; }
+.me-overlay .me-icon { width: 34px; height: 34px; border-radius: 10px; }
+.me-overlay .me-card-head { margin-bottom: 12px; gap: 10px; }
+
+/* Barra de variantes */
+.me-overlay .me-toolbar { margin-bottom: 14px; padding: 8px 10px; gap: 8px; }
+.me-overlay .me-toolbar .me-field select { height: 40px; }
+.me-overlay .me-toolbar .me-btn { padding: 9px 14px; font-size: 13px; }
+
+/* Grid: 2 campos por línea (se quita el "Almacén ocupa toda la línea") */
+.me-overlay .me-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  padding-top: 4px;
+}
+.me-overlay .me-grid > .me-field:nth-child(3) {
+  grid-column: auto;
+  order: 0;
+}
+/* Precio histórico: ya no ocupa línea completa, queda junto a Precio unitario */
+.me-overlay .me-grid > .me-field:has(> select:not([name])) {
+  grid-column: auto;
+  order: 0;
+}
+/* Observaciones: siempre línea completa y al final */
+.me-overlay .me-grid > .me-full {
+  grid-column: 1 / -1;
+  order: 100;
+}
+
+/* Campos más bajos */
+.me-overlay .me-field input,
+.me-overlay .me-field select {
+  height: 42px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.me-overlay .me-field select { padding-right: 28px; }
+.me-overlay .me-field textarea {
+  height: 56px;
+  min-height: 56px;
+  border-radius: 12px;
+}
+.me-overlay .me-label { font-size: 11px; top: -8px; }
+
+/* Botones "+ Nuevo" y "←" del mismo alto que los campos */
+.me-overlay .me-nuevo-btn {
+  height: 42px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 12px;
+}
+.me-overlay .me-volver {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.me-overlay .me-select-nuevo { gap: 6px; }
+
+/* Pie */
+.me-overlay .me-actions { margin-top: 12px; padding: 12px 20px; }
+.me-overlay .me-btn { padding: 10px 22px; font-size: 14px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .me-overlay .me-layout { grid-template-columns: 1fr; }
+  .me-overlay .me-side .me-img { flex: none; height: 140px; min-height: 140px; }
+}
+@media (max-width: 640px) {
+  .me-overlay .me-grid { grid-template-columns: 1fr; }
+  .me-overlay .me-grid > .me-field:nth-child(3) { grid-column: 1 / -1; }
+  .me-modal-head h2 { font-size: 16px; }
 }

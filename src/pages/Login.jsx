@@ -147,10 +147,6 @@ export default function Login() {
 
           <section className="login-left">
 
-            <span className="platform-badge">
-              Plataforma empresarial activa
-            </span>
-
             <h1 className="login-title">
               Sistema de Inventarios
             </h1>

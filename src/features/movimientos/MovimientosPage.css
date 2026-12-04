@@ -72,14 +72,14 @@
 
 .mov-tabs {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   width: max-content;
   max-width: 100%;
-  padding: 4px;
-  background: var(--mov-card);
-  border: 1px solid var(--mov-borde);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 95, 184, 0.08);
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -91,30 +91,36 @@
 
 .mov-tab {
   flex: 0 0 auto;
+  text-align: center;
   scroll-snap-align: start;
-  border: 0;
-  background: transparent;
-  color: var(--mov-suave);
+  border: 1px solid transparent;
+  background: #e8f0fa;
+  color: #0f5fb8;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 10px 18px;
-  border-radius: 10px;
+  letter-spacing: 0.03em;
+  padding: 10px 20px;
+  border-radius: 8px;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .mov-tab:hover {
-  color: var(--mov-texto);
-  background: #f3f4f6;
+  background: #d6e6f7;
+  color: #0c4f9a;
+}
+
+.mov-tab:active {
+  transform: translateY(1px);
 }
 
 .mov-tab.is-active {
-  background: #111827;
+  background: #0f5fb8;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.22);
+  box-shadow: 0 3px 8px rgba(15, 95, 184, 0.25);
 }
 
 .mov-tab:focus-visible {
@@ -251,7 +257,208 @@
     font-size: 11px;
   }
 }
+/* =========================================================
+   FILTROS POR ESTADO (chips) Y BUSCADOR
+   Se escopan con .mov-page para ganar a las hojas de las tablas
+========================================================= */
+.mov-page .tm-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
 
+/* ---------- Chips ---------- */
+.mov-page .tm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 14px;
+  background: #e8f0fa;
+  color: #0f5fb8;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mov-page .tm-chip:hover {
+  background: #d6e6f7;
+  color: #0c4f9a;
+}
+
+/* Seleccionado: blanco, borde azul grueso y texto azul */
+.mov-page .tm-chip.is-active {
+  background: #fff;
+  color: #0f5fb8;
+  border-color: #0f5fb8;
+  box-shadow: 0 3px 8px rgba(15, 95, 184, 0.18);
+}
+
+.mov-page .tm-chip:focus-visible {
+  outline: 2px solid #0f5fb8;
+  outline-offset: 2px;
+}
+
+.mov-page .tm-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  background: #fff;
+  color: #0f5fb8;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mov-page .tm-chip.is-active .tm-count {
+  background: #0f5fb8;
+  color: #fff;
+}
+/* Pendientes: amarillo */
+.mov-page .tm-chip[data-tono="amarillo"] { background: #fffbec; color: #8a5a00; border-color: #f6e6b3; }
+.mov-page .tm-chip[data-tono="amarillo"]:hover { background: #fff0c2; }
+.mov-page .tm-chip[data-tono="amarillo"].is-active {
+  background: #fde9a8; color: #7a4f00; border-color: #f0c85a;
+  box-shadow: 0 2px 6px rgba(229, 160, 0, 0.18);
+}
+.mov-page .tm-chip[data-tono="amarillo"] .tm-count { background: #fff; color: #8a5a00; }
+
+/* Validados: verde */
+.mov-page .tm-chip[data-tono="verde"] { background: #f1faf4; color: #15803d; border-color: #cfeadb; }
+.mov-page .tm-chip[data-tono="verde"]:hover { background: #d3efdd; }
+.mov-page .tm-chip[data-tono="verde"].is-active {
+  background: #c9ecd6; color: #0f6b34; border-color: #7fcf9f;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.16);
+}
+.mov-page .tm-chip[data-tono="verde"] .tm-count { background: #fff; color: #15803d; }
+
+/* Rechazados: rojo */
+.mov-page .tm-chip[data-tono="rojo"] { background: #fef5f5; color: #b91c1c; border-color: #f6d3d3; }
+.mov-page .tm-chip[data-tono="rojo"]:hover { background: #fad7d7; }
+.mov-page .tm-chip[data-tono="rojo"].is-active {
+  background: #f9cfcf; color: #9b1c1c; border-color: #ec9a9a;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.16);
+}
+.mov-page .tm-chip[data-tono="rojo"] .tm-count { background: #fff; color: #b91c1c; }
+.mov-page .tm-chip[data-tono="amarillo"].is-active .tm-count { background: #fff; color: #7a4f00; }
+.mov-page .tm-chip[data-tono="verde"].is-active .tm-count    { background: #fff; color: #0f6b34; }
+.mov-page .tm-chip[data-tono="rojo"].is-active .tm-count     { background: #fff; color: #9b1c1c; }
+/* ---------- Buscador con lupa integrada ---------- */
+.mov-page .tm-buscar {
+  width: min(100%, 340px);
+  height: 40px;
+  margin-left: auto;
+  padding: 0 14px 0 40px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a889c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 14px 50%;
+  color: #11376b;
+  border: 1px solid #dbe5f0;
+  border-radius: 8px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.mov-page .tm-buscar::placeholder {
+  color: #7a889c;
+}
+
+.mov-page .tm-buscar:hover {
+  border-color: #b9cfe8;
+}
+
+.mov-page .tm-buscar:focus {
+  border-color: #0f5fb8;
+  box-shadow: 0 0 0 3px rgba(15, 95, 184, 0.14);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f5fb8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* Móvil: buscador a todo el ancho, chips con scroll horizontal */
+@media (max-width: 640px) {
+  .mov-page .tm-filtros {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .mov-page .tm-filtros::-webkit-scrollbar { display: none; }
+  .mov-page .tm-chip { flex: 0 0 auto; }
+  .mov-page .tm-buscar { width: 100%; max-width: none; margin-left: 0; }
+}
+
+/* =========================================================
+   MODO OSCURO (necesario: tu CSS oscuro tiene la misma
+   especificidad que las reglas de arriba)
+========================================================= */
+[data-theme="dark"] .mov-page .tm-filtros { background: transparent; border: 0; box-shadow: none; }
+
+[data-theme="dark"] .mov-page .tm-chip {
+  background: #111c33;
+  color: #b6c2d6;
+  border-color: #27344d;
+}
+[data-theme="dark"] .mov-page .tm-chip:hover {
+  background: #1a2740;
+  border-color: #3a4b69;
+  color: #e5edf8;
+}
+[data-theme="dark"] .mov-page .tm-chip.is-active {
+  background: #2f7fd0;
+  border-color: #2f7fd0;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .mov-page .tm-count { background: #1a2740; color: #8493ab; }
+[data-theme="dark"] .mov-page .tm-chip.is-active .tm-count,
+[data-theme="dark"] .mov-page .tm-chip[data-tono].is-active .tm-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+[data-theme="dark"] .mov-page .tm-buscar {
+  background-color: #1a2740;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238493ab' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  color: #e5edf8;
+  border-color: #27344d;
+}
+[data-theme="dark"] .mov-page .tm-buscar::placeholder { color: #8493ab; }
+[data-theme="dark"] .mov-page .tm-buscar:hover { border-color: #3a4b69; }
+[data-theme="dark"] .mov-page .tm-buscar:focus {
+  border-color: #4d9be6;
+  box-shadow: 0 0 0 3px rgba(77, 155, 230, 0.25);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236db3f2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* Pestañas en modo oscuro */
+[data-theme="dark"] .mov-tab:hover { background: #1a2740; color: #e5edf8; }
+[data-theme="dark"] .mov-tab.is-active {
+  background: #2f7fd0;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .mov-tabs { background: #111c33; border-color: #27344d; box-shadow: none; }
 /* ---------- ACCESIBILIDAD ---------- */
 @media (prefers-reduced-motion: reduce) {
   .mov-content {

@@ -470,7 +470,181 @@
   color: var(--amarillo-texto);
   border: 1px solid var(--amarillo-borde);
 }
+/* ================= MODAL SALDO INICIAL (encima del modal de producto) ================= */
+.erp-form.atras {
+  transform: scale(0.96);
+  opacity: 0.55;
+  filter: blur(1px);
+  pointer-events: none;
+}
 
+.cp-mov-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 45, 85, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: cpOverlayIn 0.25s ease-out;
+}
+
+.cp-mov-overlay > .mov-container {
+  animation: cpDialogIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cp-mov-overlay.saliendo {
+  animation: cpOverlayOut 0.22s ease-in forwards;
+}
+.cp-mov-overlay.saliendo > .mov-container {
+  animation: cpDialogOut 0.22s ease-in forwards;
+}
+
+@keyframes cpOverlayIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cpOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cpDialogIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cpDialogOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+/* ================= MODO MODAL (mismo estilo que Registro de producto) ================= */
+.mov-container.modal {
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 980px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 18px 22px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 4px 0  #0F5FB8,
+    0 20px 50px rgba(15, 45, 85, 0.3);
+}
+
+.mov-container.modal .mov-product { padding: 14px; gap: 12px; }
+.mov-container.modal .mov-image-box {
+  min-height: 150px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* El blanco del JPG se funde con el fondo de la tarjeta */
+.mov-container.modal .mov-image-box img {
+  mix-blend-mode: multiply;
+}
+
+.mov-container.modal .mov-card { padding: 16px 18px 8px; }
+.mov-container.modal .mov-card-head { margin-bottom: 12px; }
+.mov-container.modal .mov-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.mov-container.modal .mov-field { margin-bottom: 12px; }
+
+.mov-container.modal .mov-field input,
+.mov-container.modal .mov-field select {
+  height: 42px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.mov-container.modal .mov-field textarea {
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.mov-container.modal .mov-nuevo-btn { height: 42px; border-radius: 12px; }
+.mov-container.modal .mov-volver { width: 42px; height: 42px; border-radius: 12px; }
+
+.mov-container.modal .mov-actions { padding-top: 12px; }
+.mov-container.modal .mov-actions button { padding: 11px 22px; }
+
+/* ----- Encabezado del modal ----- */
+.mov-modal-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* márgenes negativos: la línea inferior llega de borde a borde del modal */
+  margin: -18px -22px 0;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #e4ebf4;
+}
+
+.mov-modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #123e70;
+}
+
+.mov-modal-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7b8aa0;
+}
+
+.mov-modal-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mov-stock-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff4cc;
+  border: 1px solid #f5d774;
+  color: #123e70;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mov-stock-pill strong {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mov-modal-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+  color: #123e70;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.mov-modal-close:hover { background: #e8f0fa; }
+
+/* El stock ya aparece en el encabezado: se oculta el del panel izquierdo */
+.mov-container.modal .mov-stock { display: none; }
+
+@media (max-width: 900px) {
+  .mov-container.modal { grid-template-columns: 1fr; }
+  .mov-container.modal .mov-image-box { flex: none; height: 140px; min-height: 140px; }
+}
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
   .mov-container { grid-template-columns: 1fr; }

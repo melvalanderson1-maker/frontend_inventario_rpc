@@ -11,6 +11,7 @@ import { usePermissions } from "../../auth/usePermissions";
 import PaginationComponent from "../../shared/components/pagination/PaginationComponent";
 import AccionesProducto from "./components/AccionesProducto";
 import LoadingOverlay from "../../shared/loading/LoadingOverlay";
+import CrearProducto from "./CrearProducto"; 
 
 import {
   IconSearch,
@@ -342,6 +343,7 @@ export default function ProductosPage() {
   const [rangoPaginas, setRangoPaginas] = useState("");
   const [marcandoPaginas, setMarcandoPaginas] = useState(false);
   const [escuchando, setEscuchando] = useState(false);
+  const [mostrarCrear, setMostrarCrear] = useState(false);
 
   const [totalProductos, setTotalProductos] = useState(0);
   const [currentPage, setCurrentPage] = useState(
@@ -722,10 +724,14 @@ export default function ProductosPage() {
           </Can>
 
           <Can permiso="productos:crear">
-            <Link to="nuevo" className="pp-btn pp-btn-primary">
+            <button
+              type="button"
+              className="pp-btn pp-btn-primary"
+              onClick={() => setMostrarCrear(true)}
+            >
               <IconPlus />
               <span>Nuevo producto</span>
-            </Link>
+            </button>
           </Can>
         </div>
       </header>
@@ -999,6 +1005,15 @@ export default function ProductosPage() {
                 );
               })}
         </div>
+      )}
+            {mostrarCrear && (
+        <CrearProducto
+          onCerrar={() => setMostrarCrear(false)}
+          onGuardado={() => {
+            setMostrarCrear(false);
+            cargarProductos();
+          }}
+        />
       )}
     </div>
   );

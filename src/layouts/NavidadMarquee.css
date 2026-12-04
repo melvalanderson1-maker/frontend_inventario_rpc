@@ -1,37 +1,49 @@
-/* Tipografías (Google Fonts): Sansita Swashed para todo el texto y la cinta.
+/* Tipografías: Sansita Swashed (frases) y Quicksand (mensaje de apoyo).
    Si ya cargas fuentes en tu app, mueve este @import al index.html. */
-@import url("https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&family=Sansita+Swashed:wght@600;700;800&display=swap");
 
 .nv {
-  --nv-azul: #1c2b5e;
-  --nv-rojo: #e8353b;
+  --nv-azul: #14285a;    /* azul profundo (predominante) */
+  --nv-medio: #2f4a86;   /* azul medio */
+  --nv-suave: #6b7a99;   /* azul grisáceo: mensaje de apoyo */
+  --nv-vino: #8e1f3a;    /* rojo vino */
+  --nv-oro: #e0b43c;     /* dorado: solo detalles */
   --nv-nieve: #ffffff;
+  --nv-sombra: rgba(20, 40, 90, 0.22);
   --nv-alto: 60px;                /* ← pon aquí la altura exacta de tu topbar */
 
   position: relative;
   flex: 1 1 0;
-  min-width: 0;                   /* permite que se encoja dentro del topbar */
+  min-width: 0;
   height: var(--nv-alto);
   font-size: calc(var(--nv-alto) / 5.6);   /* todo se escala con la altura */
   overflow: hidden;
   display: flex;
   align-items: center;
   background: transparent;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
 }
 
-/* La pista la mueve el componente (JS, px/s constantes) */
+/* Resplandor dorado muy tenue al centro (iluminación suave) */
+.nv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 70% at 50% 55%, rgba(224, 180, 60, 0.10), transparent 70%);
+}
+
 .nv-pista {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 1.3em;
+  gap: 1.1em;
   width: max-content;
   will-change: transform;
 }
 
-/* Cada elemento se desvanece según su posición (opacidad y desenfoque los fija el JS) */
+/* El JS controla opacidad y desenfoque de este contenedor */
 .nv-it {
   flex-shrink: 0;
   display: inline-flex;
@@ -40,101 +52,207 @@
   will-change: opacity, filter;
 }
 
-/* ---------- Tipografía: una sola familia ---------- */
+/* ---------- Tamaño único para todo el texto ---------- */
+.nv-t,
+.nv-pre {
+  font-size: 2.6em;
+  line-height: 1.1;
+  padding: 0.12em 0.1em 0.18em;
+}
+
+/* "El área de TI te desea": más pequeña, como línea de apoyo */
+.nv .nv-pre {
+  font-size: 1.7em;
+}
+
+/* Frases principales: tipografía de la referencia + nieve sutil */
 .nv-t {
   font-family: "Sansita Swashed", "Lobster", "Brush Script MT", cursive;
-  font-weight: 800;
-  line-height: 1.05;
-  padding: 0.14em 0.14em 0.2em;   /* margen para que los rasgos no se recorten */
-}
-.nv-pre     { --c: var(--nv-azul); font-size: 2em;   font-weight: 700; }
-.nv-feliz   { --c: var(--nv-azul); font-size: 3.3em; }
-.nv-navidad { --c: var(--nv-rojo); font-size: 3.8em; }
-.nv-ano     { --c: var(--nv-azul); font-size: 2.3em; font-weight: 700; margin-right: -0.9em; }
-.nv-nuevo   { --c: var(--nv-azul); font-size: 3.8em; }
+  font-weight: 700;
+  filter: drop-shadow(0 0.04em 0.05em var(--nv-sombra));
 
-/*
-  NIEVE DENTRO DE LAS LETRAS
-  El relleno es una pila de capas recortada con el contorno del texto:
-  escarcha en el borde superior + tres capas de copos con distinto tamaño
-  y velocidad (efecto de profundidad) + el color base.
-*/
-.nv-t {
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 30%),
-    /* copos pequeños (lentos) */
-    radial-gradient(circle at 22% 28%, var(--nv-nieve) 0 0.035em, transparent 0.06em),
-    radial-gradient(circle at 74% 78%, var(--nv-nieve) 0 0.035em, transparent 0.06em),
-    /* copos medianos */
-    radial-gradient(circle at 60% 20%, var(--nv-nieve) 0 0.05em, transparent 0.08em),
-    radial-gradient(circle at 18% 70%, var(--nv-nieve) 0 0.05em, transparent 0.08em),
-    /* copos grandes (rápidos, cercanos) */
-    radial-gradient(circle at 35% 40%, var(--nv-nieve) 0 0.07em, transparent 0.1em),
-    radial-gradient(circle at 84% 85%, var(--nv-nieve) 0 0.07em, transparent 0.1em),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 24% 30%, var(--nv-nieve) 0 0.03em, transparent 0.055em),
+    radial-gradient(circle at 70% 78%, var(--nv-nieve) 0 0.03em, transparent 0.055em),
+    radial-gradient(circle at 58% 22%, var(--nv-nieve) 0 0.045em, transparent 0.07em),
+    radial-gradient(circle at 16% 72%, var(--nv-nieve) 0 0.045em, transparent 0.07em),
     linear-gradient(var(--c), var(--c));
   background-size:
     100% 100%,
     0.55em 0.6em, 0.55em 0.6em,
-    0.85em 0.95em, 0.85em 0.95em,
-    1.25em 1.5em, 1.25em 1.5em,
+    0.9em 1em, 0.9em 1em,
     100% 100%;
-  background-repeat: no-repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
-  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: nvNieveTexto 3.4s linear infinite;
+  animation: nvNieveTexto 4s linear infinite;
 }
 
-/* Cada capa avanza un número entero de "baldosas" → bucle sin saltos */
 @keyframes nvNieveTexto {
   to {
     background-position:
       0 0,
       0 1.2em, 0 1.2em,
-      0 1.9em, 0 1.9em,
-      0 3em, 0 3em,
+      0 2em, 0 2em,
       0 0;
   }
 }
 
-/* ---------- Ilustraciones (solo cuatro) ---------- */
-.nv-img { display: block; width: auto; flex-shrink: 0; overflow: visible; }
-.nv-acebo  { height: 3.9em; }
-.nv-ciervo { height: 4.1em; }
-.nv-chispa { height: 1.9em; }
-.nv-cinta  { height: 4.4em; }
-.nv-espejo { transform: scaleX(-1); }
+/* Mensaje de apoyo: script suave con relieve, brillo y ola leve (mismo tamaño) */
+.nv-pre {
+  --b2: #3f5a96;   /* azul medio, algo más suave que las frases principales */
 
-.nv-azul         { fill: var(--nv-azul); }
-.nv-relleno-rojo { fill: var(--nv-rojo); }
-.nv-vena         { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.2; stroke-linecap: round; }
-.nv-trazo-azul   { fill: none; stroke: var(--nv-azul); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.nv-pata         { stroke-width: 4.6; }
-.nv-asta         { stroke-width: 2.2; }
-
-.nv-cola    { fill: #b52a30; }
-.nv-pliegue { fill: #8d1c22; }
-.nv-cinta-t {
-  font-family: "Sansita Swashed", "Lobster", cursive;
-  font-weight: 700;
-  font-size: 28px;
-  letter-spacing: 0.02em;
-  fill: #fff;
+  display: inline-flex;
+  font-family: "Sansita Swashed", "Lobster", "Brush Script MT", cursive;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  filter: drop-shadow(0 0.03em 0.03em rgba(20, 40, 90, 0.14));
 }
 
-/* Única animación propia de los dibujos: latido suave de la estrella */
-.nv-chispa { animation: nvLatido 3.6s ease-in-out infinite; }
-@keyframes nvLatido {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
+.nv-l {
+  display: inline-block;
+  padding: 0.04em 0.01em;
+  background-image:
+    radial-gradient(circle at 30% 28%, #fff 0 0.05em, transparent 0.09em),
+    radial-gradient(circle at 72% 74%, #fff 0 0.05em, transparent 0.09em),
+    radial-gradient(circle at 50% 50%, #fff 0 0.035em, transparent 0.07em),
+    linear-gradient(var(--b2), var(--b2));
+  background-size: 0.7em 0.8em, 0.7em 0.8em, 0.5em 0.6em, 100% 100%;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    nvNieveLetra 3.6s linear infinite,
+    nvOla 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.23s), calc(var(--i) * 0.1s);
+}
+
+/* La nieve avanza una baldosa completa: bucle sin saltos */
+@keyframes nvNieveLetra {
+  to { background-position: 0 0.8em, 0 0.8em, 0 0.6em, 0 0; }
+}
+
+/* Ola casi imperceptible */
+@keyframes nvOla {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.035em); }
+}
+
+/* El destello cruza cada letra y descansa */
+@keyframes nvBrillo {
+  0%        { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
+}
+
+/* Colores por frase */
+.nv-c-azul  { --c: var(--nv-azul); }
+.nv-c-vino  { --c: var(--nv-vino); }
+.nv-c-medio { --c: var(--nv-medio); }
+
+/* ---------- Estrellas y destellos dorados ---------- */
+.nv-img {
+  display: block;
+  width: auto;
+  flex-shrink: 0;
+  overflow: visible;
+  fill: var(--nv-oro);
+  filter: drop-shadow(0 0 0.28em rgba(224, 180, 60, 0.55));
+}
+.nv-estrella { height: 1.15em; animation: nvTitila 3.6s ease-in-out infinite; }
+.nv-destello { height: 1.5em;  animation: nvTitila 3s ease-in-out infinite; }
+
+.nv-e1 { animation-delay: 0s; }
+.nv-e2 { animation-delay: 1.4s; }
+.nv-e3 { animation-delay: 0.5s; }
+.nv-d1 { animation-delay: 0.7s; }
+.nv-d2 { animation-delay: 2s; }
+
+@keyframes nvTitila {
+  0%, 100% { opacity: 1;    transform: scale(1)    rotate(0deg); }
+  50%      { opacity: 0.45; transform: scale(0.82) rotate(12deg); }
+}
+
+/* ---------- Papá Noel ---------- */
+.nv-noel {
+  display: block;
+  width: auto;
+  height: 4.5em;
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0.05em 0.08em rgba(20, 40, 90, 0.25));
+}
+
+.nv-n-rojo    { fill: var(--nv-vino); }
+.nv-n-blanco  { fill: #fff; stroke: rgba(20, 40, 90, 0.22); stroke-width: 0.9; }
+.nv-n-piel    { fill: #f3d3bd; }
+.nv-n-mejilla { fill: #e58f8f; opacity: 0.45; }
+.nv-n-nariz   { fill: #e8a08c; }
+.nv-n-ojo     { fill: var(--nv-azul); }
+.nv-n-oro     { fill: var(--nv-oro); }
+
+/* Cuerpo: sube y baja suave */
+.nv-n-cuerpo { animation: nvNoelBob 2.6s ease-in-out infinite; }
+@keyframes nvNoelBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* Brazo: saluda */
+.nv-n-brazo {
+  transform-origin: 63px 66px;
+  animation: nvNoelSaludo 1.8s ease-in-out infinite;
+}
+@keyframes nvNoelSaludo {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(18deg); }
+}
+
+/* Pompón: se balancea con el movimiento */
+.nv-n-pompon {
+  transform-origin: 58px 22px;
+  animation: nvNoelPompon 2.6s ease-in-out infinite;
+}
+@keyframes nvNoelPompon {
+  0%, 100% { transform: rotate(-9deg); }
+  50%      { transform: rotate(9deg); }
+}
+
+/* Ojos: parpadeo ocasional */
+.nv-n-ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nvNoelParpadeo 4.5s ease-in-out infinite;
+}
+@keyframes nvNoelParpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(0.1); }
 }
 
 /* ---------- Modo oscuro ---------- */
 [data-theme="dark"] .nv {
   --nv-azul: #9db1f7;
-  --nv-rojo: #ff6a70;
+  --nv-medio: #7f9be0;
+  --nv-suave: #8d9bb8;
+  --nv-vino: #e0607e;
+  --nv-oro: #f2c94c;
+  --nv-sombra: rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .nv::before {
+  background: radial-gradient(ellipse 45% 70% at 50% 55%, rgba(242, 201, 76, 0.08), transparent 70%);
+}
+[data-theme="dark"] .nv-noel { filter: drop-shadow(0 0.05em 0.08em rgba(0, 0, 0, 0.5)); }
+
+[data-theme="dark"] .nv-n-blanco { fill: #f4f7ff; stroke: rgba(0, 0, 0, 0.25); }
+[data-theme="dark"] .nv-pre {
+  --b2: #a9bbea;
+  filter: drop-shadow(0 0.03em 0.03em rgba(0, 0, 0, 0.45));
 }
 
 /* ---------- Pantallas pequeñas ---------- */
@@ -142,10 +260,11 @@
   .nv { display: none; }
 }
 
-/* ---------- Sin movimiento: fijo, solo "¡Feliz Navidad", sin nieve animada ---------- */
+/* ---------- Sin movimiento: fijo, solo "¡Feliz Navidad" ---------- */
 .nv-quieto { justify-content: center; }
 .nv-quieto .nv-pista { transform: none; }
 .nv-quieto .nv-it:not(.nv-clave) { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .nv-t, .nv-chispa { animation: none; }
+  .nv-t, .nv-img, .nv-l,
+  .nv-n-cuerpo, .nv-n-brazo, .nv-n-pompon, .nv-n-ojo { animation: none; }
 }

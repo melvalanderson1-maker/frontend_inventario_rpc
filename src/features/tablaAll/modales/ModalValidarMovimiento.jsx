@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import api from "../../../api/api";
 import { resolveImageUrl } from "../../../utils/imageUrl";
 import SelectOrInput from "../../../shared/components/SelectOrInput";
@@ -259,7 +260,7 @@ export default function ModalValidarMovimiento({
 
   const p = producto || {};
 
-  return (
+  return createPortal(
     <div className="mov-modal-backdrop">
       <div className="mov-modal large verde">
         <h2>
@@ -359,7 +360,7 @@ export default function ModalValidarMovimiento({
               <h4 className="vl-box-title">Datos de validación</h4>
 
               <div className="mov-info-grid">
-                <div>
+                <div className="full">
                   <label>{esCompras ? "Cantidad *" : "Cantidad real *"}</label>
                   <input
                     type="number"
@@ -371,7 +372,7 @@ export default function ModalValidarMovimiento({
                 </div>
 
                 {esCompras && !esSalida && (
-                  <div>
+                  <div className="full">
                     <label>Precio unitario (S/)</label>
                     <input
                       type="number"
@@ -384,7 +385,7 @@ export default function ModalValidarMovimiento({
                 )}
 
                 {esSalida || esCorreccion ? (
-                  <div>
+                  <div className="full">
                     <label>{esSalida ? "Almacén origen *" : "Almacén"}</label>
                     <input
                       value={
@@ -439,7 +440,7 @@ export default function ModalValidarMovimiento({
                     placeholder="Opcional"
                   />
                 </div>
-                <div>
+                <div className="full">
                   <label>
                     {esCompras ? "Observaciones de compras" : "Observaciones de logística"}
                     {esCorreccion ? " *" : ""}
@@ -452,7 +453,7 @@ export default function ModalValidarMovimiento({
                   />
                 </div>
 
-                <div style={esCompras ? { display: "none" } : undefined}>
+                <div className="full" style={esCompras ? { display: "none" } : undefined}>
                   {previews.length > 0 && (
                     <div className="preview-evidencia">
                       {previews.map((src, i) => (
@@ -500,6 +501,7 @@ export default function ModalValidarMovimiento({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

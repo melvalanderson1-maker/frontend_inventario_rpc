@@ -286,13 +286,14 @@
 .home a.btn.btn--gold {
   background-color: var(--gold-500);
   color: var(--gold-ink);
+  font-weight: 800px;
   border-color: var(--gold-500);
   box-shadow: 0 8px 18px rgba(217, 156, 10, 0.3);
 }
 
 .home a.btn.btn--gold .btn-arrow {
-  background: var(--navy-800);
-  color: #fff;
+  background: #fff;
+  color: #f2b81f;
 }
 
 .home a.btn.btn--gold:hover {
@@ -557,27 +558,31 @@
 /* ==========================================================
    2. Nosotros y estadisticas (blanco)
 ========================================================== */
-.stats {
+.home .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: 880px;
   margin: 0 auto;
 }
 
-.stat {
+.home .stat {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
   text-align: center;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.stat + .stat {
+.home .stat + .stat {
   border-left: 1px solid var(--line);
 }
 
-.stat-value {
+.home .stat-value {
   font-family: "Source Serif 4", Georgia, serif;
   font-size: clamp(2.3rem, 5vw, 3.6rem);
   line-height: 1;
@@ -586,10 +591,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-.stat-label {
+.home .stat-label {
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* ==========================================================
@@ -1262,12 +1269,12 @@
 }
 
 @media (max-width: 560px) {
-  .stats {
+  .home .stats {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
-  .stat + .stat {
+  .home .stat + .stat {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding-top: 20px;

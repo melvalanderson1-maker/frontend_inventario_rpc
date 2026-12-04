@@ -120,15 +120,18 @@ function CampoSelectNuevo({
 
 export default function MovimientoSaldoInicial({
   modoEmbedded = false,
+  modoModal = false,
+  productoId: productoIdProp,
   tipo: tipoProp,
   onGuardarFinal,
-  onCancelar
+  onCancelar,
+  onGuardado
 }) {
   const params = useParams();
   const navigate = useNavigate();
 
-  const productoIdParam = params.productoId;
-  const tipo = modoEmbedded ? tipoProp : params.tipo;
+  const productoIdParam = productoIdProp ?? params.productoId;
+  const tipo = tipoProp || params.tipo;
 
   const [producto, setProducto] = useState(null);
   const [variantes, setVariantes] = useState([]);
@@ -459,7 +462,8 @@ const ejecutarGuardado = async () => {
     showToast(" Movimientos creados correctamente", "success", 2000);
 
     setTimeout(() => {
-      navigate(`/app/producto/${productoIdParam}`);
+      if (modoModal && onGuardado) onGuardado();
+      else navigate(`/app/producto/${productoIdParam}`);
       guardandoRef.current = false;
     }, 1200);
   } catch (e) {
@@ -505,7 +509,7 @@ const ejecutarGuardado = async () => {
      UI
   ===================================================== */
   return (
-    <div className={`mov-container ${modoEmbedded ? "embedded" : ""}`}>
+    <div className={`mov-container ${modoEmbedded ? "embedded" : ""} ${modoModal ? "modal" : ""}`}>
       {toast && <div className={`mov-toast ${toast.type}`}>{toast.msg}</div>}
 
       {/* ================= MODAL CONFIRMACIÓN ================= */}
@@ -553,7 +557,44 @@ const ejecutarGuardado = async () => {
           </div>
         </div>
       )}
+      {/* ================= ENCABEZADO DEL MODAL ================= */}
+      {modoModal && (
+        <header className="mov-modal-head">
+          <div>
+            <h2>
+              {tipo === "entrada"
+                ? "Registrar movimiento entrada"
+                : "Registrar movimiento saldo inicial"}
+            </h2>
+            <p>{productoEnUso?.codigo_modelo || producto?.codigo}</p>
+          </div>
 
+          <div className="mov-modal-head-right">
+            <span className="mov-stock-pill">
+              Stock <strong>{Number(productoEnUso?.stock_total) || 0}</strong>
+            </span>
+
+            <button
+              type="button"
+              className="mov-modal-close"
+              onClick={() => onCancelar?.()}
+              aria-label="Cerrar"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+      )}
       {/* ================= PRODUCTO (IZQUIERDA) ================= */}
       {!modoEmbedded && productoEnUso && (
         <aside className="mov-product">
@@ -748,7 +789,7 @@ const ejecutarGuardado = async () => {
           <button
             type="button"
             onClick={() => {
-              if (modoEmbedded) onCancelar();
+              if (modoEmbedded || modoModal) onCancelar?.();
               else navigate(-1);
             }}
           >

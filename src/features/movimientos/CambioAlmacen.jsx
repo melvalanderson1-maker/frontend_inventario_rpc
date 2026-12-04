@@ -166,14 +166,21 @@ function Esqueleto({ onVolver }) {
   );
 }
 
-export default function CambioAlmacen() {
+export default function CambioAlmacen({
+  modoModal = false,
+  productoId: productoIdProp,
+  stockOrigen: stockOrigenProp,
+  onCancelar,
+  onGuardado,
+}) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { productoId } = useParams();
+  const params = useParams();
+  const productoId = productoIdProp ?? params.productoId;
   const { apiFlujo, can } = usePermissions();
   const puede = can("stock:modificar_empresa"); // admin_max y admin_logistica
 
-  const stockOrigen = location.state?.stockOrigen;
+  const stockOrigen = stockOrigenProp ?? location.state?.stockOrigen;
 
   const [producto, setProducto] = useState(null);
   const [empresas, setEmpresas] = useState([]);
@@ -298,7 +305,7 @@ useEffect(() => {
     return true;
   }, [form]);
 
-  const volver = () => navigate(-1);
+  const volver = () => (modoModal ? onCancelar?.() : navigate(-1));
 
   const setTodo = () =>
     setForm((f) => ({ ...f, cantidad: String(f.cantidad_disponible) }));
@@ -357,7 +364,10 @@ useEffect(() => {
     try {
       await api.post(`${apiFlujo}/cambios-almacen`, payload);
       setToast({ type: "success", message: " Cambio de almacén creado" });
-      setTimeout(() => navigate(-1), 1200);
+      setTimeout(() => {
+        if (modoModal) onGuardado?.();
+        else navigate(-1);
+      }, 1200);
     } catch (error) {
       console.error(" ERROR BACKEND:", error.response?.data || error);
       setToast({
@@ -412,18 +422,51 @@ useEffect(() => {
     <div className="ca-page">
       {toast && <Toast {...toast} onClose={() => setToast(null)} />}
 
-      {/* BARRA SUPERIOR */}
-      <div className="ca-top">
-        <button type="button" className="ca-volver" onClick={volver}>
-          <Ico d={ICONOS.volver} /> Volver
-        </button>
-        <div className="ca-top-texto">
-          <h2 className="ca-titulo">Cambio de almacén</h2>
-          <p className="ca-subtitulo">
-            Mueve stock de este producto hacia otro almacén
-          </p>
+      {/* ENCABEZADO */}
+      {modoModal ? (
+        <header className="ca-modal-head">
+          <div>
+            <h2>Cambio de almacén</h2>
+            <p>{producto.codigo_modelo || producto.codigo}</p>
+          </div>
+          <div className="ca-head-der">
+            <span
+              className={`ca-chip ${
+                Number(producto.stock_total) > 0 ? "ca-chip--ok" : "ca-chip--bad"
+              }`}
+            >
+              Stock total <strong>{producto.stock_total}</strong>
+            </span>
+            <button
+              type="button"
+              className="ca-modal-close"
+              onClick={volver}
+              aria-label="Cerrar"
+            >
+              <Ico d={ICONOS.cerrar} size={18} />
+            </button>
+          </div>
+        </header>
+      ) : (
+        <div className="ca-top ca-top--stock">
+          <button type="button" className="ca-volver" onClick={volver}>
+            <Ico d={ICONOS.volver} /> Volver
+          </button>
+          <div className="ca-top-texto">
+            <h2 className="ca-titulo">Cambio de almacén</h2>
+            <p className="ca-subtitulo">
+              Mueve stock de este producto hacia otro almacén
+            </p>
+          </div>
+          <span
+            className={`ca-chip ca-chip--top ${
+              Number(producto.stock_total) > 0 ? "ca-chip--ok" : "ca-chip--bad"
+            }`}
+          >
+            Stock total <strong>{producto.stock_total}</strong>
+          </span>
         </div>
-      </div>
+      )}
 
       <div className="ca-layout">
         {/* ===== COLUMNA IZQUIERDA ===== */}
@@ -455,9 +498,7 @@ useEffect(() => {
 
               <div className="ca-prod-info">
                 <h3 className="ca-prod-nombre">{producto.descripcion}</h3>
-                <p className="ca-prod-codigo">
-                  {producto.codigo_modelo || producto.codigo}
-                </p>
+                
                 <div className="ca-chips">
                   {producto.categoria_nombre && (
                     <span className="ca-chip">
@@ -465,13 +506,7 @@ useEffect(() => {
                       {producto.categoria_nombre}
                     </span>
                   )}
-                  <span
-                    className={`ca-chip ${
-                      Number(producto.stock_total) > 0 ? "ca-chip--ok" : "ca-chip--bad"
-                    }`}
-                  >
-                    Stock total <strong>{producto.stock_total}</strong>
-                  </span>
+
                 </div>
               </div>
             </div>

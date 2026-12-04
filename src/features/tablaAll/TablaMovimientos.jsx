@@ -23,13 +23,7 @@ const Texto = ({ valor, onOpen }) =>
     <span className="tm-vacio">-</span>
   );
 
-/**
- * Props:
- *  - titulo, filtros [{ key, label, estados, tono }]  (el primero es el activo por defecto)
- *  - productoId (opcional): oculta columnas Producto y Acción
- *  - filtro (opcional): texto de búsqueda externo
- *  - onLoadingChange (opcional): avisa al padre si está cargando
- */
+
 export default function TablaMovimientos({
   titulo,
   filtros,
